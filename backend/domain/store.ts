@@ -5,6 +5,7 @@ import {
   type PriceRange,
 } from "@/lib/constants";
 import type { StoreRow } from "@/lib/schema";
+import { isGoogleMapUrl } from "@/lib/validations/submission";
 
 /** APIが返す店の情報。ニックネームは表示するか未決のため返さない */
 export type StoreDto = {
@@ -41,7 +42,9 @@ const isPriceRange = (v: string | null): v is PriceRange =>
 export function buildGoogleMapUrl(
   row: Pick<StoreRow, "name" | "googleMapUrl" | "lat" | "lng">,
 ): string {
-  if (row.googleMapUrl) return row.googleMapUrl;
+  // Googleマップ以外のURLが入っていたら使わず、検索URLにする
+  if (row.googleMapUrl && isGoogleMapUrl(row.googleMapUrl))
+    return row.googleMapUrl;
   const query = `${row.name} 原宿`;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }

@@ -31,6 +31,14 @@ describe("buildGoogleMapUrl", () => {
       }),
     ).toBe("https://maps.app.goo.gl/abc");
   });
+  it("Googleマップ以外のURLは使わない", () => {
+    expect(
+      buildGoogleMapUrl({
+        ...row,
+        googleMapUrl: "https://evil.example.com/maps",
+      }),
+    ).toContain("https://www.google.com/maps/search/");
+  });
   it("URLがなければ店名で検索するURLを作る", () => {
     expect(buildGoogleMapUrl(row)).toBe(
       `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("かどのカレー店 原宿")}`,
