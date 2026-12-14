@@ -1,0 +1,36 @@
+/**
+ * フロントエンドとバックエンドで共有する定数。
+ * ジャンルと価格帯の選択肢は要件書で「仮」とされているため、ここだけを直せば全画面に反映される。
+ */
+
+export const GENRES = ["カレー", "麺", "定食", "中華", "カフェ"] as const;
+export type Genre = (typeof GENRES)[number];
+
+/** 投稿フォームでだけ選べる「そのほか」を含むジャンル */
+export const SUBMISSION_GENRES = [...GENRES, "そのほか"] as const;
+export type SubmissionGenre = (typeof SUBMISSION_GENRES)[number];
+
+export const PRICE_RANGES = ["under_1000", "1000_1500", "over_1500"] as const;
+export type PriceRange = (typeof PRICE_RANGES)[number];
+
+export const PRICE_RANGE_LABELS: Record<PriceRange, string> = {
+  under_1000: "〜1,000円",
+  "1000_1500": "1,000〜1,500円",
+  over_1500: "1,500円〜",
+};
+
+/** ガチャで選べるジャンル（キッチンカーを含む） */
+export const KITCHEN_CAR_GENRE = "キッチンカー" as const;
+export const GACHA_GENRES = [...GENRES, KITCHEN_CAR_GENRE] as const;
+export type GachaGenre = (typeof GACHA_GENRES)[number];
+
+export const KITCHEN_CAR_SPOT_IDS = ["A", "B"] as const;
+export type KitchenCarSpotId = (typeof KITCHEN_CAR_SPOT_IDS)[number];
+
+/** 「徒歩5分以内」の絞り込みに使う分数 */
+export const NEAR_WALK_MINUTES = 5;
+
+/** 原宿オフィスの位置（地図の中心）。正確な位置が決まったら差し替える */
+export const OFFICE_LOCATION = { lat: 35.6696, lng: 139.7055 } as const;
+
+export const APP_NAME = "もぐぐ【原宿】";
