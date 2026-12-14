@@ -14,8 +14,6 @@ const store = (id: number, genre: StoreDto["genre"]): StoreDto => ({
   genre,
   priceRange: null,
   walkMinutes: null,
-  servesLunch: true,
-  servesDinner: true,
   lat: null,
   lng: null,
   photoUrl: null,

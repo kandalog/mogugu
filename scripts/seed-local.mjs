@@ -19,8 +19,6 @@ const stores = [
     genre: "カレー",
     price: "under_1000",
     walk: 4,
-    lunch: true,
-    dinner: false,
     lat: 35.6712,
     lng: 139.7042,
     comment: "スパイス強め。ランチはごはん大盛り無料。",
@@ -32,8 +30,6 @@ const stores = [
     genre: "麺",
     price: "under_1000",
     walk: 6,
-    lunch: true,
-    dinner: true,
     lat: 35.6705,
     lng: 139.7088,
     comment: "つるっとした麺。12時を過ぎると並びます。",
@@ -45,8 +41,6 @@ const stores = [
     genre: "定食",
     price: "1000_1500",
     walk: 3,
-    lunch: true,
-    dinner: true,
     lat: 35.6684,
     lng: 139.707,
     comment: "日替わりの焼き魚が安定。席が広いです。",
@@ -56,8 +50,6 @@ const stores = [
     genre: "中華",
     price: "1000_1500",
     walk: 5,
-    lunch: true,
-    dinner: true,
     lat: 35.668,
     lng: 139.7032,
     comment: "麻婆豆腐のセットが人気。円卓あり。",
@@ -67,8 +59,6 @@ const stores = [
     genre: "カフェ",
     price: "under_1000",
     walk: 7,
-    lunch: true,
-    dinner: false,
     lat: 35.6672,
     lng: 139.7079,
     comment: "バーガーのテイクアウトが便利です。",
@@ -80,8 +70,6 @@ const stores = [
     genre: "定食",
     price: "over_1500",
     walk: 8,
-    lunch: false,
-    dinner: true,
     lat: 35.6716,
     lng: 139.702,
     comment: "夜の歓迎会向き。コースは予約がおすすめ。",
@@ -130,7 +118,7 @@ const lines = [
 
 stores.forEach((s, i) => {
   lines.push(
-    `INSERT INTO stores (name, genre, price_range, walk_minutes, serves_lunch, serves_dinner, lat, lng, comment, is_recommended, recommend_reason, recommend_order, created_at) VALUES (${q(s.name)}, ${q(s.genre)}, ${q(s.price)}, ${s.walk}, ${b(s.lunch)}, ${b(s.dinner)}, ${s.lat}, ${s.lng}, ${q(s.comment)}, ${b(s.rec)}, ${q(s.reason)}, ${s.rec ?? "NULL"}, ${now - i * 3600});`,
+    `INSERT INTO stores (name, genre, price_range, walk_minutes, lat, lng, comment, is_recommended, recommend_reason, recommend_order, created_at) VALUES (${q(s.name)}, ${q(s.genre)}, ${q(s.price)}, ${s.walk}, ${s.lat}, ${s.lng}, ${q(s.comment)}, ${b(s.rec)}, ${q(s.reason)}, ${s.rec ?? "NULL"}, ${now - i * 3600});`,
   );
 });
 

@@ -8,6 +8,13 @@
       "when": 1797266073567,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797271263662,
+      "tag": "0001_remove_meal_time",
+      "breakpoints": true
     }
   ]
 }

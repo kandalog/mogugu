@@ -30,8 +30,6 @@ const storeResult = {
     genre: "カレー",
     priceRange: "under_1000",
     walkMinutes: 4,
-    servesLunch: true,
-    servesDinner: false,
     lat: null,
     lng: null,
     photoUrl: null,

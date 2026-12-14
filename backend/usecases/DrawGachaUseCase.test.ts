@@ -13,8 +13,6 @@ const storeRow = (id: number, genre: string): StoreRow => ({
   comment: null,
   nickname: null,
   walkMinutes: null,
-  servesLunch: true,
-  servesDinner: true,
   lat: null,
   lng: null,
   photoUrl: null,

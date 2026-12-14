@@ -11,8 +11,6 @@ const base: StoreDto = {
   genre: "カレー",
   priceRange: "under_1000",
   walkMinutes: 4,
-  servesLunch: true,
-  servesDinner: true,
   lat: null,
   lng: null,
   photoUrl: null,

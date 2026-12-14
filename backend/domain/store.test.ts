@@ -11,8 +11,6 @@ const row: StoreRow = {
   comment: "辛い",
   nickname: "もぐ太",
   walkMinutes: 4,
-  servesLunch: true,
-  servesDinner: false,
   lat: 35.67,
   lng: 139.7,
   photoUrl: "https://example.com/a.jpg",

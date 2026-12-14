@@ -15,8 +15,6 @@ export type StoreDto = {
   genre: Genre | null;
   priceRange: PriceRange | null;
   walkMinutes: number | null;
-  servesLunch: boolean;
-  servesDinner: boolean;
   lat: number | null;
   lng: number | null;
   photoUrl: string | null;
@@ -70,8 +68,6 @@ export function toStoreDto(row: StoreRow): StoreDto {
     genre: isGenre(row.genre) ? row.genre : null,
     priceRange: isPriceRange(row.priceRange) ? row.priceRange : null,
     walkMinutes: row.walkMinutes,
-    servesLunch: row.servesLunch,
-    servesDinner: row.servesDinner,
     lat: row.lat,
     lng: row.lng,
     photoUrl: safePhotoUrl(row.photoUrl),

@@ -10,8 +10,6 @@ const store = (id: number, lat: number | null): StoreDto => ({
   genre: null,
   priceRange: null,
   walkMinutes: null,
-  servesLunch: true,
-  servesDinner: true,
   lat,
   lng: lat === null ? null : 139.7,
   photoUrl: null,

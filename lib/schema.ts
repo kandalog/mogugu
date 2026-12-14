@@ -17,12 +17,6 @@ export const stores = sqliteTable("stores", {
   comment: text("comment"),
   nickname: text("nickname"),
   walkMinutes: integer("walk_minutes"),
-  servesLunch: integer("serves_lunch", { mode: "boolean" })
-    .notNull()
-    .default(true),
-  servesDinner: integer("serves_dinner", { mode: "boolean" })
-    .notNull()
-    .default(true),
   lat: real("lat"),
   lng: real("lng"),
   photoUrl: text("photo_url"),
