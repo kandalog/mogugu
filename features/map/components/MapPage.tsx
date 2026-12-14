@@ -59,6 +59,7 @@ export function MapPage() {
           spotPoints={toSpotPoints(week.data)}
           initialSpotId={spotParam}
           spotsUnavailable={!!week.error}
+          onRetrySpots={() => void week.mutate()}
         />
       )}
     </div>
@@ -70,6 +71,7 @@ function MapContent({
   spotPoints,
   initialSpotId,
   spotsUnavailable,
+  onRetrySpots,
 }: MapContentProps) {
   const [genre, setGenre] = useState<MapGenreOption>("すべて");
   // undefined のあいだは「まだ選んでいない」。開いた時点で1軒の詳細を出すために使う
@@ -136,12 +138,19 @@ function MapContent({
           <IllustratedMap {...viewProps} />
         )}
         {spotsUnavailable && (
-          <p
+          <div
             role="status"
-            className="absolute top-2 left-2 m-0 max-w-[60%] rounded-full border border-ink bg-white px-2 py-[3px] text-[11px] leading-[1.4] font-bold"
+            className="absolute top-2 left-2 z-20 flex max-w-[62%] items-center gap-2 rounded-xl border-2 border-ink bg-white py-1 pr-1 pl-2.5 text-[11px] leading-[1.4] font-bold"
           >
-            キッチンカーの場所を読み込めませんでした
-          </p>
+            <span>キッチンカーの場所を読み込めませんでした</span>
+            <button
+              type="button"
+              onClick={onRetrySpots}
+              className="min-h-11 flex-none rounded-lg border-2 border-ink bg-yellow px-2 text-xs font-bold text-ink"
+            >
+              再読み込み
+            </button>
+          </div>
         )}
         {selected ? (
           <MapDetailCard point={selected} />

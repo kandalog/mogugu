@@ -56,4 +56,7 @@ export type MapContentProps = {
   initialSpotId: string | null;
   /** キッチンカーの予定を読み込めなかったとき true */
   spotsUnavailable: boolean;
+  onRetrySpots: () => void;
 };
+
+export type MapDetailCardProps = { point: MapPoint };

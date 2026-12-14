@@ -2,10 +2,10 @@ import Link from "next/link";
 import { StorePhoto } from "@/features/stores/components/StorePhoto";
 import { formatStoreMeta } from "@/features/stores/lib/format";
 import { cn } from "@/lib/utils";
-import type { MapPoint } from "../types";
+import type { MapDetailCardProps } from "../types";
 
 /** ピンを押したときに、地図の下側に重ねて出す詳細 */
-export function MapDetailCard({ point }: { point: MapPoint }) {
+export function MapDetailCard({ point }: MapDetailCardProps) {
   const linkClass =
     "flex min-h-11 items-center self-start text-[13px] font-bold";
   return (
