@@ -1,12 +1,8 @@
 import { Character } from "@/components/Character";
-
-type Props = {
-  onRetry: () => void;
-  retrying?: boolean;
-};
+import type { LoadErrorProps } from "../types";
 
 /** 読み込みエラー：読み込めなかった旨と、もう一度読み込むボタン */
-export function LoadError({ onRetry, retrying = false }: Props) {
+export function LoadError({ onRetry, retrying = false }: LoadErrorProps) {
   return (
     <div
       role="alert"
