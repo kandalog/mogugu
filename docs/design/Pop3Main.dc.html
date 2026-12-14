@@ -28,11 +28,6 @@ button{font-family:inherit;cursor:pointer}
 </header>
 
 <section aria-label="絞り込み" style="display: flex; flex-direction: column; gap: 10px; padding: 14px 0 12px; border-bottom: 2px solid #1F1A17; background: #FFFFFF">
-<div style="display: flex; gap: 8px; padding: 0 20px">
-<sc-for list="{{ times }}" as="t" hint-placeholder-count="2">
-<button onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="flex: 1; min-height: 44px; border: 2px solid #1F1A17; border-radius: 12px; font-size: 15px; font-weight: 700; background: {{ t.bg }}; color: {{ t.fg }}">{{ t.label }}</button>
-</sc-for>
-</div>
 <div class="row" style="display: flex; gap: 8px; padding: 0 20px; overflow-x: auto">
 <sc-for list="{{ genres }}" as="g" hint-placeholder-count="6">
 <button onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" style="flex: none; min-height: 44px; padding: 0 16px; border: 2px solid #1F1A17; border-radius: 999px; font-size: 14px; font-weight: 700; background: {{ g.bg }}; color: #1F1A17">{{ g.label }}</button>
@@ -110,17 +105,17 @@ button{font-family:inherit;cursor:pointer}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { time: 'lunch', genre: 'すべて', conds: {}, liked: {} };
+    this.state = { genre: 'すべて', conds: {}, liked: {} };
   }
   renderVals() {
     const st = this.state;
     const all = [
-      { id: 1, name: 'かどのカレー店', genre: 'カレー', stamp: 'カ', stampBg: '#FFD84A', price: '〜1,000円', cheap: true, walk: 4, comment: 'スパイス強め。ランチはごはん大盛り無料。', tags: ['一人向け', '早い'], likes: 12, lunch: true, dinner: false },
-      { id: 2, name: 'うらはら麺処', genre: '麺', stamp: '麺', stampBg: '#FFC9D4', price: '〜1,000円', cheap: true, walk: 6, comment: 'つるっとした麺。12時を過ぎると並びます。', tags: ['一人向け'], likes: 9, lunch: true, dinner: true },
-      { id: 3, name: 'たけした定食', genre: '定食', stamp: '定', stampBg: '#BFE8D0', price: '1,000〜1,500円', cheap: false, walk: 3, comment: '日替わりの焼き魚が安定。席が広いです。', tags: ['大人数OK', '来客向け'], likes: 15, lunch: true, dinner: true },
-      { id: 4, name: '明治通り飯店', genre: '中華', stamp: '中', stampBg: '#FFB8A8', price: '1,000〜1,500円', cheap: false, walk: 5, comment: '麻婆豆腐のセットが人気。円卓あり。', tags: ['大人数OK', '早い'], likes: 7, lunch: true, dinner: true },
-      { id: 5, name: 'キャットストリート珈琲', genre: 'カフェ', stamp: '珈', stampBg: '#BFDDF5', price: '〜1,000円', cheap: true, walk: 7, comment: 'バーガーのテイクアウトが便利です。', tags: ['テイクアウト', '一人向け'], likes: 5, lunch: true, dinner: false },
-      { id: 6, name: 'おもて串焼き', genre: '定食', stamp: '串', stampBg: '#FFD84A', price: '3,000円〜', cheap: false, walk: 8, comment: '夜の歓迎会向き。コースは予約がおすすめ。', tags: ['大人数OK', '来客向け'], likes: 11, lunch: false, dinner: true }
+      { id: 1, name: 'かどのカレー店', genre: 'カレー', stamp: 'カ', stampBg: '#FFD84A', price: '〜1,000円', cheap: true, walk: 4, comment: 'スパイス強め。ランチはごはん大盛り無料。', tags: ['一人向け', '早い'], likes: 12 },
+      { id: 2, name: 'うらはら麺処', genre: '麺', stamp: '麺', stampBg: '#FFC9D4', price: '〜1,000円', cheap: true, walk: 6, comment: 'つるっとした麺。12時を過ぎると並びます。', tags: ['一人向け'], likes: 9 },
+      { id: 3, name: 'たけした定食', genre: '定食', stamp: '定', stampBg: '#BFE8D0', price: '1,000〜1,500円', cheap: false, walk: 3, comment: '日替わりの焼き魚が安定。席が広いです。', tags: ['大人数OK', '来客向け'], likes: 15 },
+      { id: 4, name: '明治通り飯店', genre: '中華', stamp: '中', stampBg: '#FFB8A8', price: '1,000〜1,500円', cheap: false, walk: 5, comment: '麻婆豆腐のセットが人気。円卓あり。', tags: ['大人数OK', '早い'], likes: 7 },
+      { id: 5, name: 'キャットストリート珈琲', genre: 'カフェ', stamp: '珈', stampBg: '#BFDDF5', price: '〜1,000円', cheap: true, walk: 7, comment: 'バーガーのテイクアウトが便利です。', tags: ['テイクアウト', '一人向け'], likes: 5 },
+      { id: 6, name: 'おもて串焼き', genre: '定食', stamp: '串', stampBg: '#FFD84A', price: '3,000円〜', cheap: false, walk: 8, comment: '夜の歓迎会向き。コースは予約がおすすめ。', tags: ['大人数OK', '来客向け'], likes: 11 }
     ];
     const PHOTOS = {
       1: ['/_blob/620d7606f38f3490f7932a262e069f8a', 'チキンカレーとごはん'],
@@ -132,7 +127,6 @@ class Component extends DCLogic {
       { key: 'near', label: '徒歩5分以内', test: (s) => s.walk <= 5 }
     ];
     const stores = all
-      .filter((s) => s[st.time])
       .filter((s) => st.genre === 'すべて' || s.genre === st.genre)
       .filter((s) => condDefs.every((c) => !st.conds[c.key] || c.test(s)))
       .map((s) => {
@@ -152,12 +146,6 @@ class Component extends DCLogic {
         };
       });
     return {
-      times: [['lunch', 'ランチ'], ['dinner', 'ディナー']].map(([k, label]) => ({
-        label, on: st.time === k,
-        bg: st.time === k ? '#1F1A17' : '#FFFFFF',
-        fg: st.time === k ? '#FFFBF0' : '#1F1A17',
-        pick: () => this.setState({ time: k })
-      })),
       genres: ['すべて', 'カレー', '麺', '定食', '中華', 'カフェ'].map((label) => ({
         label, on: st.genre === label,
         bg: st.genre === label ? '#FFD84A' : '#FFFFFF',
