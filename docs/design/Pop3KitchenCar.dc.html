@@ -45,9 +45,9 @@ button{font-family:inherit;cursor:pointer}
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 12px; font-weight: 700; color: #655C54">{{ s.place }}</span>
 <span style="font-size: 19px; font-weight: 900; line-height: 1.3">{{ s.menu }}</span>
-<span style="font-size: 13px; font-weight: 700; line-height: 1.5">{{ s.car }}</span>
+<span style="font-size: 13px; font-weight: 700; line-height: 1.5; color: {{ s.carFg }}">{{ s.carLine }}</span>
 </span>
-<span style="flex: none; font-size: 12px; font-weight: 700; color: #655C54">{{ s.more }}</span>
+<span style="flex: none; font-size: 12px; font-weight: 700; color: #655C54; visibility: {{ s.moreVis }}">くわしく</span>
 </button>
 </sc-for>
 
@@ -119,7 +119,9 @@ class Component extends DCLogic {
     const dayName = day === 0 ? '今日（月）' : cur.label + '曜日';
     const spot = (letter, pair, bg) => ({
       letter, bg, place: 'スポット' + letter + '・[場所名]', menu: pair[0], car: pair[1],
-      off: !pair[1], more: pair[1] ? 'くわしく' : '',
+      off: !pair[1],
+      carLine: pair[1] || 'この日はお休みです', carFg: pair[1] ? '#1F1A17' : '#655C54',
+      moreVis: pair[1] ? 'visible' : 'hidden',
       where: 'スポット' + letter + '・[場所名]・' + dayName,
       open: () => this.setState({ open: letter })
     });
