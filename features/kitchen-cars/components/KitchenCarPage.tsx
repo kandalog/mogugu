@@ -134,17 +134,25 @@ function KitchenCarWeek({ week }: KitchenCarWeekProps) {
                 <span className="text-[19px] leading-tight font-black break-words">
                   {entry?.menu ?? "出店なし"}
                 </span>
-                {entry && (
-                  <span className="text-[13px] leading-normal font-bold">
-                    {entry.carName}
-                  </span>
-                )}
-              </span>
-              {entry && (
-                <span className="flex-none text-xs font-bold text-sub">
-                  くわしく
+                {/* 出店なしの日も同じ行数・同じ幅にして、曜日を変えてもカードの大きさが変わらないようにする */}
+                <span
+                  className={cn(
+                    "text-[13px] leading-normal font-bold",
+                    !entry && "text-sub",
+                  )}
+                >
+                  {entry?.carName ?? "この日はお休みです"}
                 </span>
-              )}
+              </span>
+              <span
+                aria-hidden={!entry}
+                className={cn(
+                  "flex-none text-xs font-bold text-sub",
+                  !entry && "invisible",
+                )}
+              >
+                くわしく
+              </span>
             </button>
           );
         })}
