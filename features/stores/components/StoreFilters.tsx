@@ -4,7 +4,7 @@ import { useAtom } from "jotai";
 import { GENRES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { storeFilterAtom } from "../atoms";
-import type { MealTime, StoreFilter } from "../types";
+import type { ConditionChipProps, MealTime, StoreFilter } from "../types";
 
 const TIMES: { value: MealTime; label: string }[] = [
   { value: "lunch", label: "ランチ" },
@@ -85,15 +85,7 @@ export function StoreFilters() {
   );
 }
 
-function ConditionChip({
-  label,
-  on,
-  onClick,
-}: {
-  label: string;
-  on: boolean;
-  onClick: () => void;
-}) {
+function ConditionChip({ label, on, onClick }: ConditionChipProps) {
   return (
     <button
       type="button"

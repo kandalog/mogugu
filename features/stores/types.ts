@@ -30,3 +30,9 @@ export type StorePhotoProps = {
   variant?: "wide" | "square";
   className?: string;
 };
+
+export type ConditionChipProps = {
+  label: string;
+  on: boolean;
+  onClick: () => void;
+};
