@@ -34,7 +34,11 @@ export function KitchenCarPage() {
       ) : error || !data ? (
         <LoadError onRetry={() => void mutate()} retrying={isValidating} />
       ) : (
-        <KitchenCarWeek week={data} />
+        <KitchenCarWeek
+          // 日付が変わって週や「今日」が変わったら、選んだ曜日を今日に戻す
+          key={`${data.days[0]?.date}-${data.todayIndex}`}
+          week={data}
+        />
       )}
     </div>
   );
