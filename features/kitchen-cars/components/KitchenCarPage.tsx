@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PageHeader } from "@/features/layout/components/PageHeader";
 import { LoadError } from "@/features/status/components/LoadError";
 import { KITCHEN_CAR_SPOT_IDS, type KitchenCarSpotId } from "@/lib/constants";
@@ -53,6 +53,8 @@ function KitchenCarWeek({ week }: KitchenCarWeekProps) {
     Partial<Record<KitchenCarSpotId, HTMLButtonElement | null>>
   >({});
   const lastOpened = useRef<KitchenCarSpotId | null>(null);
+  // ほかの画面に移ったら詳細を閉じる（戻ったときに詳細が開いたままにならないように）
+  useEffect(() => () => setOpenSpot(null), []);
   const day = week.days[dayIndex];
   const isNextWeek = week.todayIndex === null;
 
