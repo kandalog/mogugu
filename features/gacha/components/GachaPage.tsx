@@ -12,13 +12,16 @@ import { toResultView } from "../lib/toResultView";
 /** ガチャ：ジャンルを選んでボタンを押すと、ランダムに1軒決まる */
 export function GachaPage() {
   const [genres, setGenres] = useAtom(gachaGenresAtom);
-  const { trigger, data, error, isMutating } = useGacha();
+  const { trigger, data, error, isMutating, reset } = useGacha();
   const result = data?.result ?? null;
 
-  const toggle = (g: GachaGenre) =>
+  const toggle = (g: GachaGenre) => {
     setGenres((cur) =>
       cur.includes(g) ? cur.filter((x) => x !== g) : [...cur, g],
     );
+    // ジャンルを変えたら前の結果は消して、引き直してもらう
+    reset();
+  };
 
   const spin = () => {
     // 結果が出ないときの失敗は error で表示するので、ここでは握りつぶす
@@ -147,6 +150,15 @@ export function GachaPage() {
             </div>
           )}
         </div>
+
+        {error && result && (
+          <p
+            role="alert"
+            className="m-0 rounded-xl border-2 border-error bg-white px-3.5 py-2.5 text-[13px] leading-normal font-bold text-error"
+          >
+            うまく引けませんでした。もう一度ためしてください。
+          </p>
+        )}
 
         <button
           type="button"
