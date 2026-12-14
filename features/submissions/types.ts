@@ -13,3 +13,9 @@ export type ChipGroupProps<T extends string> = {
   value: T | null | undefined;
   onChange: (value: T | null) => void;
 };
+
+export type FlowStepProps = {
+  tone: string;
+  label: string;
+  icon: React.ReactNode;
+};

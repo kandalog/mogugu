@@ -56,10 +56,16 @@ describe("SubmitPage", () => {
     const body = JSON.parse(fetchMock.mock.calls[0][1]!.body as string);
     expect(body).toMatchObject({ name: "かどのカレー店", genre: "麺" });
 
+    await waitFor(() =>
+      expect(document.activeElement?.textContent).toBe("ありがとう！"),
+    );
+
     await userEvent.click(
       screen.getByRole("button", { name: "もう1軒教える" }),
     );
-    expect((screen.getByLabelText(/店名/) as HTMLInputElement).value).toBe("");
+    const nameInput = screen.getByLabelText(/店名/) as HTMLInputElement;
+    expect(nameInput.value).toBe("");
+    await waitFor(() => expect(document.activeElement).toBe(nameInput));
   });
 
   it("送信に失敗したら、その旨を出してフォームを残す", async () => {

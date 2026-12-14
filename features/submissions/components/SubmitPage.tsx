@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
@@ -15,7 +15,12 @@ import {
 import { cn } from "@/lib/utils";
 import { submissionSchema } from "@/lib/validations/submission";
 import { useSubmitStore } from "../hooks/useSubmitStore";
-import type { ChipOption, SubmissionInput, SubmissionValues } from "../types";
+import type {
+  ChipOption,
+  FlowStepProps,
+  SubmissionInput,
+  SubmissionValues,
+} from "../types";
 import { ChipGroup } from "./ChipGroup";
 
 const GENRE_OPTIONS: ChipOption<SubmissionGenre>[] = SUBMISSION_GENRES.map(
@@ -42,6 +47,9 @@ const inputClass =
 /** 店を教える：新しい店の投稿フォーム。送信後はお礼を出し、続けてもう1軒送れる */
 export function SubmitPage() {
   const [sentName, setSentName] = useState<string | null>(null);
+  const thanksHeading = useRef<HTMLHeadingElement>(null);
+  // 「もう1軒教える」のあと、店名の欄にフォーカスを移すための印
+  const focusNameNext = useRef(false);
   const {
     trigger,
     error: sendError,
@@ -79,8 +87,20 @@ export function SubmitPage() {
     };
   }, [resetSend]);
 
+  // 送ったあとはお礼の見出しに、「もう1軒教える」のあとは店名の欄にフォーカスを移す
+  // （ボタンが消えてフォーカスが行方不明にならないようにする）
+  useEffect(() => {
+    if (sentName !== null) {
+      thanksHeading.current?.focus();
+    } else if (focusNameNext.current) {
+      focusNameNext.current = false;
+      setFocus("name");
+    }
+  }, [sentName, setFocus]);
+
   const again = () => {
     resetSend();
+    focusNameNext.current = true;
     setSentName(null);
   };
 
@@ -115,7 +135,11 @@ export function SubmitPage() {
           className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3.5 overflow-y-auto px-6 pt-8 pb-6 text-center"
         >
           <Character size={104} />
-          <h2 className="m-0 text-[30px] leading-tight font-black">
+          <h2
+            ref={thanksHeading}
+            tabIndex={-1}
+            className="m-0 text-[30px] leading-tight font-black focus:outline-none"
+          >
             ありがとう！
           </h2>
           <p className="m-0 text-[15px] leading-[1.7] font-bold break-words">
@@ -416,15 +440,7 @@ export function SubmitPage() {
   );
 }
 
-function FlowStep({
-  tone,
-  label,
-  icon,
-}: {
-  tone: string;
-  label: string;
-  icon: React.ReactNode;
-}) {
+function FlowStep({ tone, label, icon }: FlowStepProps) {
   return (
     <li
       className={cn(
