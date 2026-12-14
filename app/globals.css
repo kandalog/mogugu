@@ -1,26 +1,100 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* デザイン「ポップ融合版」の色と形 */
+@theme {
+  --color-paper: #fffbf0;
+  --color-ink: #1f1a17;
+  --color-sub: #655c54;
+  --color-yellow: #ffd84a;
+  --color-mint: #bfe8d0;
+  --color-pink: #ffc9d4;
+  --color-sky: #bfddf5;
+  --color-sand: #f3ebd3;
+  --color-sand-line: #d9cfb5;
+  --color-highlight: #fff1b8;
+  --color-cheek: #ff9db0;
+  --color-pin: #d43a1e;
+  --color-error: #b3261e;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans:
+    var(--font-zen-maru), "Hiragino Maru Gothic ProN", "Hiragino Sans",
+    sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --shadow-pop-sm: 2px 2px 0 var(--color-ink);
+  --shadow-pop: 3px 3px 0 var(--color-ink);
+  --shadow-pop-lg: 4px 4px 0 var(--color-ink);
+
+  --animate-sheet-up: sheet-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-scrim-in: scrim-in 0.2s ease-out;
+  --animate-skeleton: skeleton 1.1s ease-in-out infinite alternate;
+
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes scrim-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes skeleton {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.45;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html,
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    /* 「ー」や小さい「ゃ」などが行の頭に来ないようにする */
+    line-break: strict;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  a {
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
