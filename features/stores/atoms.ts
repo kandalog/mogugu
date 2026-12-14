@@ -2,7 +2,6 @@ import { atom } from "jotai";
 import type { StoreFilter } from "./types";
 
 export const DEFAULT_STORE_FILTER: StoreFilter = {
-  time: "lunch",
   genre: "すべて",
   cheap: false,
   near: false,

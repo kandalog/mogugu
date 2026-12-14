@@ -28,21 +28,13 @@ const s = (id: number, patch: Partial<StoreDto>): StoreDto => ({
 const stores = [
   s(1, {}),
   s(2, { genre: "麺", priceRange: "1000_1500", walkMinutes: 8 }),
-  s(3, { servesLunch: false }),
-  s(4, { walkMinutes: null }),
+  s(3, { walkMinutes: null }),
 ];
 const ids = (list: StoreDto[]) => list.map((x) => x.id);
 
 describe("filterStores", () => {
-  it("初期状態はランチの店を新着順のまま返す", () => {
-    expect(ids(filterStores(stores, DEFAULT_STORE_FILTER))).toEqual([1, 2, 4]);
-  });
-  it("ディナー", () => {
-    const r = filterStores([s(1, { servesDinner: false }), s(2, {})], {
-      ...DEFAULT_STORE_FILTER,
-      time: "dinner",
-    });
-    expect(ids(r)).toEqual([2]);
+  it("初期状態はすべての店を新着順のまま返す", () => {
+    expect(ids(filterStores(stores, DEFAULT_STORE_FILTER))).toEqual([1, 2, 3]);
   });
   it("ジャンル", () => {
     expect(
@@ -52,7 +44,7 @@ describe("filterStores", () => {
   it("〜1,000円", () => {
     expect(
       ids(filterStores(stores, { ...DEFAULT_STORE_FILTER, cheap: true })),
-    ).toEqual([1, 4]);
+    ).toEqual([1, 3]);
   });
   it("徒歩5分以内（分数が不明な店は除く）", () => {
     expect(

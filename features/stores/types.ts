@@ -7,11 +7,8 @@ export type StoresResponse = {
   stores: StoreDto[];
 };
 
-export type MealTime = "lunch" | "dinner";
-
 /** 一覧の絞り込み条件 */
 export type StoreFilter = {
-  time: MealTime;
   genre: Genre | "すべて";
   /** 〜1,000円 */
   cheap: boolean;

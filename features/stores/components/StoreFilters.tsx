@@ -4,15 +4,11 @@ import { useAtom } from "jotai";
 import { GENRES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { storeFilterAtom } from "../atoms";
-import type { ConditionChipProps, MealTime, StoreFilter } from "../types";
+import type { ConditionChipProps, StoreFilter } from "../types";
 
-const TIMES: { value: MealTime; label: string }[] = [
-  { value: "lunch", label: "ランチ" },
-  { value: "dinner", label: "ディナー" },
-];
 const GENRE_OPTIONS: StoreFilter["genre"][] = ["すべて", ...GENRES];
 
-/** 一覧の絞り込み（ランチ／ディナー、ジャンル、価格、距離） */
+/** 一覧の絞り込み（ジャンル、価格、距離） */
 export function StoreFilters() {
   const [filter, setFilter] = useAtom(storeFilterAtom);
   const update = (patch: Partial<StoreFilter>) =>
@@ -23,25 +19,6 @@ export function StoreFilters() {
       aria-label="絞り込み"
       className="flex flex-none flex-col gap-2.5 border-b-2 border-ink bg-white pt-3.5 pb-3"
     >
-      <div role="group" aria-label="時間帯" className="flex gap-2 px-5">
-        {TIMES.map((t) => {
-          const on = filter.time === t.value;
-          return (
-            <button
-              key={t.value}
-              type="button"
-              aria-pressed={on}
-              onClick={() => update({ time: t.value })}
-              className={cn(
-                "min-h-11 flex-1 rounded-xl border-2 border-ink text-[15px] font-bold",
-                on ? "bg-ink text-paper" : "bg-white text-ink",
-              )}
-            >
-              {t.label}
-            </button>
-          );
-        })}
-      </div>
       <div
         role="group"
         aria-label="ジャンル"
