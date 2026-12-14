@@ -3,17 +3,15 @@
 import { useState } from "react";
 import { Character } from "@/components/Character";
 import { cn } from "@/lib/utils";
-
-type Props = {
-  src: string | null;
-  alt: string;
-  /** "wide"：カードの上に横長で出す／"square"：マップの詳細で左に小さく出す */
-  variant?: "wide" | "square";
-  className?: string;
-};
+import type { StorePhotoProps } from "../types";
 
 /** 店の写真。ない店や読み込めないときは「写真はまだありません」の画像を出す */
-export function StorePhoto({ src, alt, variant = "wide", className }: Props) {
+export function StorePhoto({
+  src,
+  alt,
+  variant = "wide",
+  className,
+}: StorePhotoProps) {
   const [failed, setFailed] = useState(false);
   const box =
     variant === "wide" ? "h-[132px] w-full" : "h-[84px] w-[84px] flex-none";
