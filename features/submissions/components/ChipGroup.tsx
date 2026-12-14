@@ -1,14 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import type { ChipOption } from "../types";
-
-type Props<T extends string> = {
-  label: string;
-  options: ChipOption<T>[];
-  value: T | null | undefined;
-  onChange: (value: T | null) => void;
-};
+import type { ChipGroupProps } from "../types";
 
 /** 選択肢から1つ選ぶ丸いボタンの並び。もう一度押すと選択をやめる */
 export function ChipGroup<T extends string>({
@@ -16,7 +9,7 @@ export function ChipGroup<T extends string>({
   options,
   value,
   onChange,
-}: Props<T>) {
+}: ChipGroupProps<T>) {
   return (
     <div role="group" aria-label={label} className="flex flex-col gap-2">
       <p className="m-0 text-sm leading-normal font-black">{label}</p>

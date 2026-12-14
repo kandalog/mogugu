@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
@@ -69,6 +69,15 @@ export function SubmitPage() {
       // 失敗の文言は sendError で表示する
     }
   };
+
+  // Next.js は前の画面を隠したまま残すため、ほかの画面に移ったらお礼の表示を消して
+  // 次に開いたときは空のフォームから始める（隠れるときに effect の後片付けが呼ばれる）
+  useEffect(() => {
+    return () => {
+      setSentName(null);
+      resetSend();
+    };
+  }, [resetSend]);
 
   const again = () => {
     resetSend();
