@@ -61,6 +61,7 @@ export function SubmitPage() {
     control,
     handleSubmit,
     reset,
+    clearErrors,
     setFocus,
     formState: { errors, isSubmitted },
   } = useForm<SubmissionInput, unknown, SubmissionValues>({
@@ -78,14 +79,15 @@ export function SubmitPage() {
     }
   };
 
-  // Next.js は前の画面を隠したまま残すため、ほかの画面に移ったらお礼の表示を消して
-  // 次に開いたときは空のフォームから始める（隠れるときに effect の後片付けが呼ばれる）
+  // Next.js は前の画面を隠したまま残すため、ほかの画面に移ったらお礼の表示とエラーを消す。
+  // 書きかけの内容は残す（隠れるときに effect の後片付けが呼ばれる）
   useEffect(() => {
     return () => {
       setSentName(null);
       resetSend();
+      clearErrors();
     };
-  }, [resetSend]);
+  }, [resetSend, clearErrors]);
 
   // 送ったあとはお礼の見出しに、「もう1軒教える」のあとは店名の欄にフォーカスを移す
   // （ボタンが消えてフォーカスが行方不明にならないようにする）
