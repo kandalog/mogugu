@@ -26,6 +26,11 @@ export async function postSubmission(
   request: Request,
   gateway: SubmissionGatewayPort | null = resolveGateway(),
 ): Promise<Response> {
+  // JSON 以外は受け付けない（ほかのサイトのフォームから送らせることを防ぐ）
+  const contentType = request.headers.get("content-type") ?? "";
+  if (!contentType.toLowerCase().startsWith("application/json")) {
+    return jsonError(415, "JSON で送ってください");
+  }
   let body: unknown;
   try {
     body = await request.json();

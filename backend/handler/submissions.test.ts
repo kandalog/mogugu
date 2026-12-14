@@ -14,6 +14,20 @@ const gateway = (): SubmissionGatewayPort & {
 } => ({ send: vi.fn(async () => {}) });
 
 describe("postSubmission", () => {
+  it("JSON 以外の Content-Type は 415 にする", async () => {
+    const g = gateway();
+    const res = await postSubmission(
+      new Request("http://localhost/api/submissions", {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ name: "x" }),
+      }),
+      g,
+    );
+    expect(res.status).toBe(415);
+    expect(g.send).not.toHaveBeenCalled();
+  });
+
   it("正しい入力なら送って 201 を返す", async () => {
     const g = gateway();
     const res = await postSubmission(
