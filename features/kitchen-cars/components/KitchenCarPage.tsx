@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { PageHeader } from "@/features/layout/components/PageHeader";
 import { LoadError } from "@/features/status/components/LoadError";
 import { KITCHEN_CAR_SPOT_IDS, type KitchenCarSpotId } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { useKitchenCarWeek } from "../hooks/useKitchenCarWeek";
 import { formatDayName, initialDayIndex } from "../lib/format";
-import { SPOT_TONE, type KitchenCarWeekDto, type SelectedSpot } from "../types";
+import { SPOT_TONE } from "../lib/spotTone";
+import type { KitchenCarWeekProps, SelectedSpot } from "../types";
 import { KitchenCarSheet } from "./KitchenCarSheet";
 
 /** キッチンカー：A・Bの今日の出店と今週の予定 */
@@ -39,18 +40,23 @@ export function KitchenCarPage() {
   );
 }
 
-function KitchenCarWeek({ week }: { week: KitchenCarWeekDto }) {
+function KitchenCarWeek({ week }: KitchenCarWeekProps) {
   const [dayIndex, setDayIndex] = useState(() =>
     initialDayIndex(week.todayIndex),
   );
   const [openSpot, setOpenSpot] = useState<KitchenCarSpotId | null>(null);
+  const spotButtons = useRef<
+    Partial<Record<KitchenCarSpotId, HTMLButtonElement | null>>
+  >({});
+  const lastOpened = useRef<KitchenCarSpotId | null>(null);
   const day = week.days[dayIndex];
+  const isNextWeek = week.todayIndex === null;
 
   const selected: SelectedSpot | null = (() => {
     if (!openSpot) return null;
     const entry = day.entries[openSpot];
     const spot = week.spots.find((s) => s.id === openSpot);
-    return entry && spot ? { spot, day, entry } : null;
+    return entry && spot ? { spot, day, entry, isNextWeek } : null;
   })();
 
   return (
@@ -86,7 +92,7 @@ function KitchenCarWeek({ week }: { week: KitchenCarWeekDto }) {
         </div>
 
         <h2 className="m-0 text-base font-black">
-          {formatDayName(day)}のキッチンカー
+          {formatDayName(day, isNextWeek)}のキッチンカー
         </h2>
 
         {week.spots.map((spot) => {
@@ -96,7 +102,13 @@ function KitchenCarWeek({ week }: { week: KitchenCarWeekDto }) {
               key={spot.id}
               type="button"
               disabled={!entry}
-              onClick={() => setOpenSpot(spot.id)}
+              ref={(el) => {
+                spotButtons.current[spot.id] = el;
+              }}
+              onClick={() => {
+                lastOpened.current = spot.id;
+                setOpenSpot(spot.id);
+              }}
               aria-haspopup="dialog"
               className="flex w-full items-center gap-3 rounded-2xl border-2 border-ink bg-white p-3.5 text-left text-ink shadow-pop disabled:shadow-none"
             >
@@ -132,7 +144,9 @@ function KitchenCarWeek({ week }: { week: KitchenCarWeekDto }) {
         })}
 
         <section className="mt-1 flex flex-col gap-2.5">
-          <h2 className="m-0 text-base font-black">今週の予定</h2>
+          <h2 className="m-0 text-base font-black">
+            {isNextWeek ? "来週の予定" : "今週の予定"}
+          </h2>
           <table className="w-full border-separate border-spacing-0 overflow-hidden rounded-2xl border-2 border-ink bg-white text-sm leading-[1.45]">
             <caption className="sr-only">曜日ごとのスポットA・Bの出店</caption>
             <tbody>
@@ -172,7 +186,15 @@ function KitchenCarWeek({ week }: { week: KitchenCarWeekDto }) {
           </p>
         </section>
       </main>
-      <KitchenCarSheet selected={selected} onClose={() => setOpenSpot(null)} />
+      <KitchenCarSheet
+        selected={selected}
+        onClose={() => setOpenSpot(null)}
+        onCloseFocus={() => {
+          if (lastOpened.current) {
+            spotButtons.current[lastOpened.current]?.focus();
+          }
+        }}
+      />
     </>
   );
 }

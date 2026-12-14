@@ -4,7 +4,6 @@ import type {
   KitchenCarSpotDto,
   KitchenCarWeekDto,
 } from "@/backend/domain/kitchenCar";
-import type { KitchenCarSpotId } from "@/lib/constants";
 
 export type {
   KitchenCarDayDto,
@@ -13,14 +12,21 @@ export type {
   KitchenCarWeekDto,
 };
 
-/** A・Bそれぞれの色 */
-export const SPOT_TONE: Record<KitchenCarSpotId, string> = {
-  A: "bg-mint",
-  B: "bg-pink",
-};
-
 export type SelectedSpot = {
   spot: KitchenCarSpotDto;
   day: KitchenCarDayDto;
   entry: KitchenCarEntryDto;
+  /** 土日に来週の予定を見ているとき true */
+  isNextWeek: boolean;
+};
+
+export type KitchenCarSheetProps = {
+  selected: SelectedSpot | null;
+  onClose: () => void;
+  /** 閉じたあと、開いたボタンにフォーカスを戻す */
+  onCloseFocus: () => void;
+};
+
+export type KitchenCarWeekProps = {
+  week: KitchenCarWeekDto;
 };
