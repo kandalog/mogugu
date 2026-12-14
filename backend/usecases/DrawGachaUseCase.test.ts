@@ -25,7 +25,11 @@ const storeRow = (id: number, genre: string): StoreRow => ({
 });
 
 const stores: StoreRepositoryPort = {
-  findAll: async () => [storeRow(1, "カレー"), storeRow(2, "麺")],
+  findAll: async () => [
+    storeRow(1, "カレー"),
+    storeRow(2, "麺"),
+    { ...storeRow(3, "麺"), servesLunch: false },
+  ],
   findRecommended: async () => [],
 };
 
@@ -69,6 +73,18 @@ describe("DrawGachaUseCase", () => {
       now: new Date("2026-12-19T12:00:00+09:00"),
     });
     expect(result).toBeNull();
+  });
+
+  it("ディナーだけの店は候補に入れない", async () => {
+    for (const r of [0, 0.5, 0.99]) {
+      const result = await usecase.execute({
+        genres: ["麺"],
+        excludeId: null,
+        now: new Date("2026-12-19T12:00:00+09:00"),
+        random: () => r,
+      });
+      expect(result).toMatchObject({ id: "store-2" });
+    }
   });
 
   it("ジャンルで絞った店から選ぶ", async () => {

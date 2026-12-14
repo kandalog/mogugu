@@ -39,9 +39,10 @@ export class DrawGachaUseCase extends BaseUseCase<
     now,
     random,
   }: DrawGachaInput): Promise<GachaResultDto> {
-    const candidates: GachaCandidate[] = (await this.stores.findAll()).map(
-      (row) => storeCandidate(toStoreDto(row)),
-    );
+    // 「今日のごはん」を決めるガチャなので、ランチをやっている店だけを候補にする（デザインどおり）
+    const candidates: GachaCandidate[] = (await this.stores.findAll())
+      .filter((row) => row.servesLunch)
+      .map((row) => storeCandidate(toStoreDto(row)));
 
     // 今日のキッチンカーも候補に入れる（土日は出店がないので入れない）
     const { dates, todayIndex } = getBusinessWeek(now);
