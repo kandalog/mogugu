@@ -47,7 +47,12 @@ export function IllustratedMap({ points, selectedId, onSelect }: MapViewProps) {
         />
       </svg>
       <div
-        className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink px-2 py-1 text-[11px] leading-[1.3] font-bold text-paper"
+        aria-hidden="true"
+        className="pointer-events-none absolute z-10 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-paper bg-ink"
+        style={{ left: `${office.x}%`, top: `${office.y}%` }}
+      />
+      <div
+        className="pointer-events-none absolute z-10 -translate-x-1/2 translate-y-[8px] rounded-full bg-ink px-2 py-1 text-[11px] leading-[1.3] font-bold text-paper"
         style={{ left: `${office.x}%`, top: `${office.y}%` }}
       >
         オフィス

@@ -6,10 +6,10 @@ import { Character } from "@/components/Character";
 import { useKitchenCarWeek } from "@/features/kitchen-cars/hooks/useKitchenCarWeek";
 import { useStores } from "@/features/stores/hooks/useStores";
 import { LoadError } from "@/features/status/components/LoadError";
-import { GENRES, type Genre } from "@/lib/constants";
+import { GENRES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { spotPointId, toSpotPoints, toStorePoints } from "../lib/points";
-import type { MapPoint } from "../types";
+import type { MapContentProps, MapGenreOption } from "../types";
 import { GoogleMapView } from "./GoogleMapView";
 import { IllustratedMap } from "./IllustratedMap";
 import { MapDetailCard } from "./MapDetailCard";
@@ -18,8 +18,7 @@ const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "";
 const GOOGLE_MAPS_MAP_ID =
   process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID || "DEMO_MAP_ID";
 
-type GenreOption = Genre | "すべて";
-const GENRE_OPTIONS: GenreOption[] = ["すべて", ...GENRES];
+const GENRE_OPTIONS: MapGenreOption[] = ["すべて", ...GENRES];
 
 /** マップ：店名つきのピンと、今日のキッチンカーA・Bのピン。ピンを押すと詳細が出る */
 export function MapPage() {
@@ -59,20 +58,20 @@ export function MapPage() {
           storePoints={toStorePoints(stores.data.stores)}
           spotPoints={toSpotPoints(week.data)}
           initialSpotId={spotParam}
+          spotsUnavailable={!!week.error}
         />
       )}
     </div>
   );
 }
 
-type ContentProps = {
-  storePoints: MapPoint[];
-  spotPoints: MapPoint[];
-  initialSpotId: string | null;
-};
-
-function MapContent({ storePoints, spotPoints, initialSpotId }: ContentProps) {
-  const [genre, setGenre] = useState<GenreOption>("すべて");
+function MapContent({
+  storePoints,
+  spotPoints,
+  initialSpotId,
+  spotsUnavailable,
+}: MapContentProps) {
+  const [genre, setGenre] = useState<MapGenreOption>("すべて");
   // undefined のあいだは「まだ選んでいない」。開いた時点で1軒の詳細を出すために使う
   const [selection, setSelection] = useState<string | null | undefined>(
     undefined,
@@ -91,7 +90,7 @@ function MapContent({ storePoints, spotPoints, initialSpotId }: ContentProps) {
   const selectedId = selection === undefined ? defaultId : selection;
   const selected = points.find((p) => p.id === selectedId) ?? null;
 
-  const pickGenre = (g: GenreOption) => {
+  const pickGenre = (g: MapGenreOption) => {
     setGenre(g);
     const first = storePoints.find(
       (p) => g === "すべて" || (p.kind === "store" && p.store.genre === g),
@@ -135,6 +134,14 @@ function MapContent({ storePoints, spotPoints, initialSpotId }: ContentProps) {
           />
         ) : (
           <IllustratedMap {...viewProps} />
+        )}
+        {spotsUnavailable && (
+          <p
+            role="status"
+            className="absolute top-2 left-2 m-0 max-w-[60%] rounded-full border border-ink bg-white px-2 py-[3px] text-[11px] leading-[1.4] font-bold"
+          >
+            キッチンカーの場所を読み込めませんでした
+          </p>
         )}
         {selected ? (
           <MapDetailCard point={selected} />

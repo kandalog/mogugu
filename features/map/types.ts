@@ -1,3 +1,4 @@
+import type { Genre } from "@/lib/constants";
 import type {
   KitchenCarEntryDto,
   KitchenCarSpotDto,
@@ -34,4 +35,25 @@ export type MapViewProps = {
   points: MapPoint[];
   selectedId: string | null;
   onSelect: (id: string) => void;
+};
+
+export type MapPinProps = {
+  point: MapPoint;
+  selected: boolean;
+  side: "left" | "right";
+};
+
+export type GoogleMapViewProps = MapViewProps & {
+  apiKey: string;
+  mapId: string;
+};
+
+export type MapGenreOption = Genre | "すべて";
+
+export type MapContentProps = {
+  storePoints: MapPoint[];
+  spotPoints: MapPoint[];
+  initialSpotId: string | null;
+  /** キッチンカーの予定を読み込めなかったとき true */
+  spotsUnavailable: boolean;
 };

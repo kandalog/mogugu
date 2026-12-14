@@ -1,14 +1,8 @@
 import { cn } from "@/lib/utils";
-import type { MapPoint } from "../types";
-
-type Props = {
-  point: MapPoint;
-  selected: boolean;
-  side: "left" | "right";
-};
+import type { MapPinProps } from "../types";
 
 /** ピンの見た目。店は丸、キッチンカーはA・Bの四角。名札に店名を出す */
-export function MapPin({ point, selected, side }: Props) {
+export function MapPin({ point, selected, side }: MapPinProps) {
   return (
     <span
       className={cn(

@@ -2,10 +2,8 @@
 
 import { AdvancedMarker, APIProvider, Map } from "@vis.gl/react-google-maps";
 import { OFFICE_LOCATION } from "@/lib/constants";
-import type { MapViewProps } from "../types";
+import type { GoogleMapViewProps } from "../types";
 import { MapPin } from "./MapPin";
-
-type Props = MapViewProps & { apiKey: string; mapId: string };
 
 /** Googleマップの上に、店名つきのピンとキッチンカーA・Bのピンを出す */
 export function GoogleMapView({
@@ -14,7 +12,7 @@ export function GoogleMapView({
   points,
   selectedId,
   onSelect,
-}: Props) {
+}: GoogleMapViewProps) {
   return (
     <div className="absolute inset-0">
       <APIProvider apiKey={apiKey} language="ja" region="JP">
