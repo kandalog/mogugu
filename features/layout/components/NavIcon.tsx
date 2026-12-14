@@ -1,4 +1,4 @@
-import type { NavItem } from "../types";
+import type { NavIconProps } from "../types";
 
 const common = {
   width: 22,
@@ -12,7 +12,7 @@ const common = {
   "aria-hidden": true,
 };
 
-export function NavIcon({ icon }: { icon: NavItem["icon"] }) {
+export function NavIcon({ icon }: NavIconProps) {
   switch (icon) {
     case "list":
       return (

@@ -1,17 +1,16 @@
 import { cn } from "@/lib/utils";
 
-export type CharacterFace = "normal" | "troubled" | "puzzled";
+import type { CharacterProps } from "./types";
 
-type Props = {
-  face?: CharacterFace;
-  size: number;
-  className?: string;
-  /** 意味のある画像として読ませたいときだけ渡す。省略時は飾りとして扱う */
-  label?: string;
-};
+export type { CharacterFace } from "./types";
 
 /** もぐぐのキャラクター。白い丸い顔、黒いふち、ピンクのほっぺ */
-export function Character({ face = "normal", size, className, label }: Props) {
+export function Character({
+  face = "normal",
+  size,
+  className,
+  label,
+}: CharacterProps) {
   return (
     <svg
       width={size}

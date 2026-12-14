@@ -10,3 +10,5 @@ export type PageHeaderProps = {
   /** ヘッダーの背景色（Tailwind のクラス） */
   tone: "bg-yellow" | "bg-pink" | "bg-sky" | "bg-mint";
 };
+
+export type NavIconProps = { icon: NavItem["icon"] };
