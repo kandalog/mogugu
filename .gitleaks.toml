@@ -1,0 +1,48 @@
+# gitleaks の設定。コミット前の hook（.githooks/pre-commit）から使う。
+# 標準のルール（APIキー・秘密鍵・トークンなど）に、個人情報のルールを足している。
+title = "mogugu"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "email-address"
+description = "メールアドレス"
+regex = '''[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'''
+tags = ["pii"]
+[[rules.allowlists]]
+description = "出てきてよいアドレス（コミットの署名、例示用のドメイン）"
+regexTarget = "match"
+regexes = [
+  '''^noreply@anthropic\.com$''',
+  '''@example\.(com|jp|org|net)$''',
+]
+
+[[rules]]
+id = "japanese-phone-number"
+description = "電話番号（日本）"
+regex = '''(?:\+81[-\s]?|\b0)(?:[1-9]\d{0,3}[-\s]\d{1,4}[-\s]\d{3,4}|[789]0\d{8})\b'''
+tags = ["pii"]
+
+[[rules]]
+id = "ipv4-address"
+description = "IPアドレス"
+regex = '''\b(?:25[0-5]|2[0-4]\d|1?\d?\d)(?:\.(?:25[0-5]|2[0-4]\d|1?\d?\d)){3}\b'''
+tags = ["pii"]
+[[rules.allowlists]]
+description = "ローカル・例示用のアドレス"
+regexTarget = "match"
+regexes = [
+  '''^127\.0\.0\.1$''',
+  '''^0\.0\.0\.0$''',
+  '''^192\.0\.2\.\d+$''',
+  '''^198\.51\.100\.\d+$''',
+  '''^203\.0\.113\.\d+$''',
+]
+
+[allowlist]
+description = "調べなくてよいファイル"
+paths = [
+  '''(^|/)package-lock\.json$''',
+  '''^drizzle/migrations/meta/''',
+]

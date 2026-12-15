@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# コミット前に、認証情報や個人情報が入っていないかを調べる。
+# 有効にする：git config core.hooksPath .githooks
+# 必要なツール：gitleaks（README の「開発に使うツール」を参照）
+set -euo pipefail
+
+failed=0
+fail() {
+  echo "✗ $1" >&2
+  failed=1
+}
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+
+# 1. コミットしてはいけないファイル（.gitignore を git add -f で越えた場合も止める）
+while IFS= read -r path; do
+  [ -z "$path" ] && continue
+  name=$(basename "$path")
+  case "$name" in
+    .env.example | .dev.vars.example) continue ;;
+    .env | .env.* | .dev.vars | .dev.vars.* | *.pem | *.key | *.p12 | *.pfx | id_rsa* | id_ed25519* | id_ecdsa* | credentials*.json | service-account*.json)
+      fail "コミットしてはいけないファイルです: $path"
+      ;;
+  esac
+done <<<"$staged"
+
+# 2. 見本の環境変数ファイルには値を入れない（KEY= の右は空にする）
+for example in .env.example .dev.vars.example; do
+  if grep -qxF "$example" <<<"$staged"; then
+    filled=$(git show ":$example" | grep -nE '^[[:space:]]*[A-Za-z_][A-Za-z0-9_]*[[:space:]]*=[[:space:]]*[^[:space:]#]' || true)
+    if [ -n "$filled" ]; then
+      fail "$example に値が入っています。見本なので値は空にしてください:"
+      sed 's/=.*/=（値は省略）/' <<<"$filled" >&2
+    fi
+  fi
+done
+
+# 3. 直書きされた認証情報と個人情報（gitleaks、設定は .gitleaks.toml）
+if ! command -v gitleaks >/dev/null 2>&1; then
+  fail "gitleaks が見つかりません。README の「開発に使うツール」を見て入れてください"
+elif ! gitleaks git --pre-commit --staged --redact --no-banner --log-level warn; then
+  fail "認証情報か個人情報らしいものが見つかりました（上の一覧を確認してください）"
+fi
+
+if [ "$failed" -ne 0 ]; then
+  echo "コミットを止めました。誤検知のときは、該当の行に「gitleaks:allow」とコメントを書くか、.gitleaks.toml の許可リストに足してください。" >&2
+  exit 1
+fi

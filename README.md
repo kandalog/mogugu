@@ -12,9 +12,35 @@ https://claude.ai/artifact/27YJJ4FZDhhTX4JjUxHEfG?sk=LdZsQFtIgJU8RKSVXxHeSg#3b7f
 
 https://claude.ai/artifact/RN9CFvuJYJQsk57C38mSDM?sk=zpuzAyfm_bO9Cf1wPboPkA#page-c46fec68a02e
 
+## 開発に使うツール
+
+| ツール | バージョン | 用途 |
+| --- | --- | --- |
+| Node.js / npm | — | アプリの開発・ビルド |
+| [gitleaks](https://github.com/gitleaks/gitleaks) | 8.30.1 | コミット前に、認証情報や個人情報が入っていないかを調べる |
+
+gitleaks は公式のバイナリを入れる（Linux x64 の例）。
+
+```sh
+V=8.30.1
+curl -sSLO https://github.com/gitleaks/gitleaks/releases/download/v$V/gitleaks_${V}_linux_x64.tar.gz
+tar -xzf gitleaks_${V}_linux_x64.tar.gz gitleaks && install -m 755 gitleaks ~/.local/bin/
+```
+
+## コミット前のチェック
+
+`.githooks/pre-commit` が、コミットの前に次の3つを調べ、見つかったらコミットを止めます。
+
+- `.env.local` や秘密鍵など、コミットしてはいけないファイルが入っていないか
+- `.env.example` に値が入っていないか（見本なので値は空にする）
+- APIキー・トークン・メールアドレス・電話番号・IPアドレスが直書きされていないか（gitleaks、設定は `.gitleaks.toml`）
+
+誤検知のときは、その行に `gitleaks:allow` とコメントを書くか、`.gitleaks.toml` の許可リストに足します。
+
 ## 開発の始め方
 
 ```sh
+git config core.hooksPath .githooks   # コミット前のチェックを有効にする（クローンごとに1回）
 npm install
 cp .env.example .env.local   # 必要なら値を入れる（空でも動く）
 npm run db:setup:local        # ローカルの D1 にテーブルを作り、サンプルデータを入れる
