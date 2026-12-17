@@ -27,12 +27,12 @@ describe("buildGoogleFormBody", () => {
     const body = buildGoogleFormBody(readGoogleFormConfig(env)!, {
       name: "店",
       genre: "麺",
-      priceRange: "1000_1500",
+      priceRange: "1000_2000",
       googleMapUrl: "",
     });
     expect(body.get("entry.1")).toBe("店");
     expect(body.get("entry.3")).toBe("麺");
-    expect(body.get("entry.4")).toBe("1,000〜1,500円");
+    expect(body.get("entry.4")).toBe("1,000〜2,000円");
     expect(body.get("entry.6")).toBe("");
   });
 });

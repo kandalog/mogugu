@@ -39,7 +39,7 @@ const stores = [
   {
     name: "たけした定食",
     genre: "定食",
-    price: "1000_1500",
+    price: "1000_2000",
     walk: 3,
     lat: 35.6684,
     lng: 139.707,
@@ -48,7 +48,7 @@ const stores = [
   {
     name: "明治通り飯店",
     genre: "中華",
-    price: "1000_1500",
+    price: "1000_2000",
     walk: 5,
     lat: 35.668,
     lng: 139.7032,
@@ -68,7 +68,7 @@ const stores = [
   {
     name: "おもて串焼き",
     genre: "定食",
-    price: "over_1500",
+    price: "over_2000",
     walk: 8,
     lat: 35.6716,
     lng: 139.702,

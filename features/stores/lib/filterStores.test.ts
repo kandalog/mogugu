@@ -25,7 +25,7 @@ const s = (id: number, patch: Partial<StoreDto>): StoreDto => ({
 });
 const stores = [
   s(1, {}),
-  s(2, { genre: "麺", priceRange: "1000_1500", walkMinutes: 8 }),
+  s(2, { genre: "麺", priceRange: "1000_2000", walkMinutes: 8 }),
   s(3, { walkMinutes: null }),
 ];
 const ids = (list: StoreDto[]) => list.map((x) => x.id);
@@ -59,9 +59,9 @@ describe("formatStoreMeta", () => {
     expect(
       formatStoreMeta({
         genre: null,
-        priceRange: "over_1500",
+        priceRange: "over_2000",
         walkMinutes: null,
       }),
-    ).toBe("1,500円〜");
+    ).toBe("2,000円〜");
   });
 });

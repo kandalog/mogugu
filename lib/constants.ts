@@ -3,20 +3,27 @@
  * ジャンルと価格帯の選択肢は要件書で「仮」とされているため、ここだけを直せば全画面に反映される。
  */
 
-export const GENRES = ["カレー", "麺", "定食", "中華", "カフェ"] as const;
+export const GENRES = [
+  "カレー",
+  "麺",
+  "定食",
+  "中華",
+  "洋食",
+  "カフェ",
+] as const;
 export type Genre = (typeof GENRES)[number];
 
 /** 投稿フォームでだけ選べる「そのほか」を含むジャンル */
 export const SUBMISSION_GENRES = [...GENRES, "そのほか"] as const;
 export type SubmissionGenre = (typeof SUBMISSION_GENRES)[number];
 
-export const PRICE_RANGES = ["under_1000", "1000_1500", "over_1500"] as const;
+export const PRICE_RANGES = ["under_1000", "1000_2000", "over_2000"] as const;
 export type PriceRange = (typeof PRICE_RANGES)[number];
 
 export const PRICE_RANGE_LABELS: Record<PriceRange, string> = {
   under_1000: "〜1,000円",
-  "1000_1500": "1,000〜1,500円",
-  over_1500: "1,500円〜",
+  "1000_2000": "1,000〜2,000円",
+  over_2000: "2,000円〜",
 };
 
 /** ガチャで選べるジャンル（キッチンカーを含む） */
