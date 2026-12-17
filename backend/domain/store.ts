@@ -12,6 +12,8 @@ export type StoreDto = {
   id: number;
   name: string;
   googleMapUrl: string;
+  /** Google の Place ID。まだ調べていない店は null */
+  placeId: string | null;
   genre: Genre | null;
   priceRange: PriceRange | null;
   walkMinutes: number | null;
@@ -65,6 +67,7 @@ export function toStoreDto(row: StoreRow): StoreDto {
     id: row.id,
     name: row.name,
     googleMapUrl: buildGoogleMapUrl(row),
+    placeId: row.placeId,
     genre: isGenre(row.genre) ? row.genre : null,
     priceRange: isPriceRange(row.priceRange) ? row.priceRange : null,
     walkMinutes: row.walkMinutes,

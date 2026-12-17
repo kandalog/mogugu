@@ -7,6 +7,7 @@ const store = (id: number, lat: number | null): StoreDto => ({
   id,
   name: `店${id}`,
   googleMapUrl: "",
+  placeId: null,
   genre: null,
   priceRange: null,
   walkMinutes: null,

@@ -11,6 +11,7 @@ const store = (id: number, genre: StoreDto["genre"]): StoreDto => ({
   id,
   name: `店${id}`,
   googleMapUrl: "https://maps.app.goo.gl/x",
+  placeId: null,
   genre,
   priceRange: null,
   walkMinutes: null,

@@ -25,6 +25,7 @@ const store = (id: number, patch: Partial<StoreDto>): StoreDto => ({
   id,
   name: `店${id}`,
   googleMapUrl: `https://maps.app.goo.gl/${id}`,
+  placeId: null,
   genre: "カレー",
   priceRange: "under_1000",
   walkMinutes: 4,

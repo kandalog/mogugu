@@ -1,5 +1,6 @@
 // ローカルの D1 に、画面確認用のサンプルデータを入れる。
-// 店名やメニューはデザインに合わせた架空のもの。本番では使わない。
+// 先頭の「たまごkitchen 原宿オム」だけ実在のお店（Place ID 入り。位置はだいたい）。
+// ほかの店名やメニューはデザインに合わせた架空のもの。本番では使わない。
 // 使い方: npm run db:seed:local （先に npm run db:migrate:local）
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
@@ -14,6 +15,19 @@ const b = (v) => (v ? 1 : 0);
 
 const now = Math.floor(Date.now() / 1000);
 const stores = [
+  // 実在のお店（Place ID があるので、マップでピンを押すと Googleのお店カードが出る）。
+  // 位置はだいたい（原宿駅の前）。徒歩分数は未確認なので入れていない
+  {
+    name: "たまごkitchen 原宿オム",
+    placeId: "ChIJ3bWTja-NGGARBx8B-vE8ZEo",
+    genre: "洋食",
+    price: "1000_2000",
+    walk: null,
+    lat: 35.67,
+    lng: 139.703,
+    comment: "原宿駅の目の前のオムライス屋さん。穴場的なお店。",
+  },
+  // ここから下は架空のサンプル
   {
     name: "かどのカレー店",
     genre: "カレー",
@@ -118,7 +132,7 @@ const lines = [
 
 stores.forEach((s, i) => {
   lines.push(
-    `INSERT INTO stores (name, genre, price_range, walk_minutes, lat, lng, comment, is_recommended, recommend_reason, recommend_order, created_at) VALUES (${q(s.name)}, ${q(s.genre)}, ${q(s.price)}, ${s.walk}, ${s.lat}, ${s.lng}, ${q(s.comment)}, ${b(s.rec)}, ${q(s.reason)}, ${s.rec ?? "NULL"}, ${now - i * 3600});`,
+    `INSERT INTO stores (name, place_id, genre, price_range, walk_minutes, lat, lng, comment, is_recommended, recommend_reason, recommend_order, created_at) VALUES (${q(s.name)}, ${q(s.placeId)}, ${q(s.genre)}, ${q(s.price)}, ${s.walk ?? "NULL"}, ${s.lat}, ${s.lng}, ${q(s.comment)}, ${b(s.rec)}, ${q(s.reason)}, ${s.rec ?? "NULL"}, ${now - i * 3600});`,
   );
 });
 

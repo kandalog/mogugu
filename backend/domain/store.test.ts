@@ -65,6 +65,10 @@ describe("toStoreDto", () => {
     expect(dto.genre).toBeNull();
     expect(dto.priceRange).toBeNull();
   });
+  it("Place ID をそのまま返す（未登録は null）", () => {
+    expect(toStoreDto(row).placeId).toBeNull();
+    expect(toStoreDto({ ...row, placeId: "ChIJabc" }).placeId).toBe("ChIJabc");
+  });
   it("登録日時をISO文字列にする", () => {
     expect(toStoreDto(row).createdAt).toBe("2026-12-01T00:00:00.000Z");
   });

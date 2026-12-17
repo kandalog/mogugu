@@ -8,6 +8,7 @@ const base: StoreDto = {
   id: 0,
   name: "",
   googleMapUrl: "",
+  placeId: null,
   genre: "カレー",
   priceRange: "under_1000",
   walkMinutes: 4,
