@@ -49,7 +49,10 @@ describe("StoreListPage", () => {
       mockFetch({
         "/api/stores": {
           body: {
-            stores: [store(1, {}), store(2, { name: "麺の店", genre: "麺" })],
+            stores: [
+              store(1, { lat: 35.67, lng: 139.7 }),
+              store(2, { name: "麺の店", genre: "麺" }),
+            ],
           },
         },
         "/api/kitchen-cars": { body: week },
@@ -62,7 +65,11 @@ describe("StoreListPage", () => {
       screen
         .getByRole("link", { name: /マップで開く.*店1/ })
         .getAttribute("href"),
-    ).toBe("https://maps.app.goo.gl/1");
+    ).toBe("/map?store=1");
+    // 位置がない店には「マップで開く」を出さない
+    expect(
+      screen.queryByRole("link", { name: /マップで開く.*麺の店/ }),
+    ).toBeNull();
 
     const genres = screen.getByRole("group", { name: "ジャンル" });
     await userEvent.click(within(genres).getByRole("button", { name: "麺" }));
