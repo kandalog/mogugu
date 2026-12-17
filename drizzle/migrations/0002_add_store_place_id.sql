@@ -1,0 +1,1 @@
+ALTER TABLE `stores` ADD `place_id` text;

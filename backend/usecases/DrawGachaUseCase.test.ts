@@ -8,6 +8,7 @@ const storeRow = (id: number, genre: string): StoreRow => ({
   id,
   name: `店${id}`,
   googleMapUrl: null,
+  placeId: null,
   genre,
   priceRange: null,
   comment: null,

@@ -15,6 +15,13 @@
       "when": 1797271263662,
       "tag": "0001_remove_meal_time",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797434456193,
+      "tag": "0002_add_store_place_id",
+      "breakpoints": true
     }
   ]
 }

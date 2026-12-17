@@ -12,6 +12,8 @@ export const stores = sqliteTable("stores", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   name: text("name").notNull(),
   googleMapUrl: text("google_map_url"),
+  /** Google の Place ID（ChIJ...）。Googleのお店カードを出すのに使う。Googleの規約で保存してよいのはこれだけ */
+  placeId: text("place_id"),
   genre: text("genre"),
   priceRange: text("price_range"),
   comment: text("comment"),

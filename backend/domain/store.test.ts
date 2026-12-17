@@ -6,6 +6,7 @@ const row: StoreRow = {
   id: 1,
   name: "かどのカレー店",
   googleMapUrl: null,
+  placeId: null,
   genre: "カレー",
   priceRange: "under_1000",
   comment: "辛い",
