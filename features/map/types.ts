@@ -34,7 +34,8 @@ export type ScreenPosition = { x: number; y: number; side: "left" | "right" };
 export type MapViewProps = {
   points: MapPoint[];
   selectedId: string | null;
-  onSelect: (id: string) => void;
+  /** null は「選んでいない」（吹き出しを閉じたとき） */
+  onSelect: (id: string | null) => void;
 };
 
 export type MapPinProps = {
@@ -53,10 +54,34 @@ export type MapGenreOption = Genre | "すべて";
 export type MapContentProps = {
   storePoints: MapPoint[];
   spotPoints: MapPoint[];
-  initialSpotId: string | null;
+  /** URL の ?store=（選んでいるお店の ID） */
+  storeParam: string | null;
+  /** URL の ?spot=（選んでいるキッチンカーのスポット） */
+  spotParam: string | null;
   /** キッチンカーの予定を読み込めなかったとき true */
   spotsUnavailable: boolean;
   onRetrySpots: () => void;
+  /** 選んだピンが変わったとき。選んだピンを表すクエリ（store=3 / spot=A、選んでいなければ空文字）を渡す */
+  onSelectionChange: (query: string) => void;
 };
 
 export type MapDetailCardProps = { point: MapPoint };
+
+export type PointMarkerProps = {
+  point: MapPoint;
+  selected: boolean;
+  /** 吹き出しを開いたときに、画面に収まるよう地図を動かすか */
+  autoPan: boolean;
+  onSelect: MapViewProps["onSelect"];
+};
+
+export type KeepSelectedInViewProps = {
+  point: MapPoint | null;
+  /** ユーザーがピンを押して選んだ点の id。そのときは地図を動かさない */
+  clickedIdRef: { readonly current: string | null };
+};
+
+export type GooglePlaceDetailsProps = {
+  placeId: string;
+  onClose: () => void;
+};

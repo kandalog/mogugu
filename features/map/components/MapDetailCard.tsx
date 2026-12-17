@@ -4,20 +4,57 @@ import { formatStoreMeta } from "@/features/stores/lib/format";
 import { cn } from "@/lib/utils";
 import type { MapDetailCardProps } from "../types";
 
-/** ピンを押したときに、地図の下側に重ねて出す詳細 */
+/** ピンを押したときに、地図の下側に重ねて出す詳細（イメージの地図で使う） */
 export function MapDetailCard({ point }: MapDetailCardProps) {
-  const linkClass =
-    "flex min-h-11 items-center self-start text-[13px] font-bold";
   return (
     <article
       aria-live="polite"
-      aria-label={
-        point.kind === "store"
-          ? point.store.name
-          : `キッチンカー スポット${point.spot.id}`
-      }
+      aria-label={detailLabel(point)}
       className="absolute right-3 bottom-3 left-3 flex flex-col gap-1 rounded-2xl border-2 border-ink bg-white px-3.5 pt-3 pb-1 shadow-pop"
     >
+      <MapDetailBody point={point} withTitle />
+    </article>
+  );
+}
+
+/** 詳細の読み上げ用の名前 */
+export function detailLabel(point: MapDetailCardProps["point"]) {
+  return point.kind === "store"
+    ? point.store.name
+    : `キッチンカー スポット${point.spot.id}`;
+}
+
+/** 詳細の見出し。キッチンカーはA・Bの印をつける */
+export function MapDetailTitle({ point }: MapDetailCardProps) {
+  return (
+    <div className="flex items-center gap-2">
+      {point.kind === "spot" && (
+        <span
+          aria-hidden="true"
+          className={cn(
+            "flex size-[26px] flex-none items-center justify-center rounded-lg border-2 border-ink text-[13px] leading-none font-black",
+            point.spot.id === "A" ? "bg-mint" : "bg-pink",
+          )}
+        >
+          {point.spot.id}
+        </span>
+      )}
+      <h2 className="m-0 min-w-0 flex-1 text-[15px] leading-snug font-black break-words">
+        {point.label}
+      </h2>
+    </div>
+  );
+}
+
+/** 詳細の中身。下のカードと Googleマップの吹き出しの両方で使う */
+export function MapDetailBody({
+  point,
+  withTitle = false,
+}: MapDetailCardProps & { withTitle?: boolean }) {
+  const linkClass =
+    "flex min-h-11 items-center self-start text-[13px] font-bold";
+  return (
+    <>
       <div className="flex items-start gap-3">
         {point.kind === "store" && (
           <StorePhoto
@@ -27,22 +64,7 @@ export function MapDetailCard({ point }: MapDetailCardProps) {
           />
         )}
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <div className="flex items-center gap-2">
-            {point.kind === "spot" && (
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "flex size-[26px] flex-none items-center justify-center rounded-lg border-2 border-ink text-[13px] leading-none font-black",
-                  point.spot.id === "A" ? "bg-mint" : "bg-pink",
-                )}
-              >
-                {point.spot.id}
-              </span>
-            )}
-            <h2 className="m-0 min-w-0 flex-1 text-[15px] leading-snug font-black break-words">
-              {point.label}
-            </h2>
-          </div>
+          {withTitle && <MapDetailTitle point={point} />}
           {point.kind === "store" ? (
             <>
               <p className="m-0 text-xs leading-normal font-bold text-sub">
@@ -85,6 +107,6 @@ export function MapDetailCard({ point }: MapDetailCardProps) {
           キッチンカーの予定を見る
         </Link>
       )}
-    </article>
+    </>
   );
 }

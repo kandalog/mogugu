@@ -5,6 +5,39 @@ import type { MapPoint } from "../types";
 export const storePointId = (id: number) => `store-${id}`;
 export const spotPointId = (id: string) => `spot-${id}`;
 
+/** Googleのお店カードを出せる点なら、その Place ID。キッチンカーや Place ID 未登録の店は null */
+export function googlePlaceIdOf(point: MapPoint | null): string | null {
+  return point?.kind === "store" ? point.store.placeId : null;
+}
+
+/** 選んだ点を表す URL のクエリ（store=3 / spot=A）。選んでいなければ空文字 */
+export function pointQuery(point: MapPoint | null): string {
+  if (!point) return "";
+  const params = new URLSearchParams(
+    point.kind === "store"
+      ? { store: String(point.store.id) }
+      : { spot: point.spot.id },
+  );
+  return params.toString();
+}
+
+/** URL のクエリ（?store= / ?spot=）が指す点。見つからなければ null。store を優先する */
+export function pointFromQuery(
+  storePoints: MapPoint[],
+  spotPoints: MapPoint[],
+  query: { store: string | null; spot: string | null },
+): MapPoint | null {
+  if (query.store !== null) {
+    const id = storePointId(Number(query.store));
+    return storePoints.find((p) => p.id === id) ?? null;
+  }
+  if (query.spot !== null) {
+    const id = spotPointId(query.spot);
+    return spotPoints.find((p) => p.id === id) ?? null;
+  }
+  return null;
+}
+
 /** 位置のある店だけをピンにする */
 export function toStorePoints(stores: StoreDto[]): MapPoint[] {
   return stores.flatMap((store) =>
