@@ -17,4 +17,12 @@
       "migrations_dir": "drizzle/migrations",
     },
   ],
+  // お店などの写真。本番は R2 をカスタムドメインで公開して直接配り、
+  // ローカルは /api/photos/<キー> がこのバケットから読んで返す
+  "r2_buckets": [
+    {
+      "binding": "PHOTOS",
+      "bucket_name": "mogugu-photos",
+    },
+  ],
 }
