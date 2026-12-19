@@ -18,7 +18,6 @@ export function KitchenCarPage() {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <PageHeader
-        tone="bg-sky"
         title="キッチンカー"
         description="近くの2か所に、毎日ちがうお店が来ます。"
       />

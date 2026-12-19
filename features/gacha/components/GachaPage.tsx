@@ -39,7 +39,6 @@ export function GachaPage() {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <PageHeader
-        tone="bg-pink"
         title="今日のごはんガチャ"
         description="ジャンルを選んだら、あとはおまかせ。"
       />

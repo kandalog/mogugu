@@ -23,7 +23,7 @@ export function SheetContent({
       <DialogPrimitive.Overlay className="animate-scrim-in fixed inset-0 z-40 bg-ink/50" />
       <DialogPrimitive.Content
         className={cn(
-          "animate-sheet-up fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[90dvh] w-full max-w-[480px] flex-col overflow-y-auto rounded-t-[22px] border-t-2 border-ink bg-paper focus:outline-none",
+          "animate-sheet-up fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[90dvh] w-full max-w-[480px] flex-col overflow-y-auto rounded-t-[22px] border-t border-line bg-paper focus:outline-none",
           className,
         )}
         {...props}

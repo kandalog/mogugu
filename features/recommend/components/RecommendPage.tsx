@@ -15,7 +15,6 @@ export function RecommendPage() {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <PageHeader
-        tone="bg-mint"
         title={
           <>
             原宿オフィスへ

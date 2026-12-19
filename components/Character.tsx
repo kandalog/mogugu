@@ -26,7 +26,7 @@ export function Character({
         cy="30"
         r="23"
         fill="#FFFFFF"
-        stroke="#1F1A17"
+        stroke="#16181D"
         strokeWidth="2.5"
       />
       <circle cx="14.5" cy="34" r="3.4" fill="#FF9DB0" />
@@ -36,36 +36,36 @@ export function Character({
           <path
             d="M17 28q3-3 6 0M33 28q3-3 6 0"
             fill="none"
-            stroke="#1F1A17"
+            stroke="#16181D"
             strokeWidth="2.2"
             strokeLinecap="round"
           />
           <path
             d="M23 39q5-4 10 0"
             fill="none"
-            stroke="#1F1A17"
+            stroke="#16181D"
             strokeWidth="2.2"
             strokeLinecap="round"
           />
         </>
       ) : (
         <>
-          <circle cx="20" cy="27" r="2.6" fill="#1F1A17" />
-          <circle cx="36" cy="27" r="2.6" fill="#1F1A17" />
+          <circle cx="20" cy="27" r="2.6" fill="#16181D" />
+          <circle cx="36" cy="27" r="2.6" fill="#16181D" />
           {face === "puzzled" ? (
             <circle
               cx="28"
               cy="37"
               r="2.8"
               fill="none"
-              stroke="#1F1A17"
+              stroke="#16181D"
               strokeWidth="2.2"
             />
           ) : (
             <path
               d="M22 35q3 4 6 0q3 4 6 0"
               fill="none"
-              stroke="#1F1A17"
+              stroke="#16181D"
               strokeWidth="2.2"
               strokeLinecap="round"
             />

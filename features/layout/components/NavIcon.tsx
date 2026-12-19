@@ -5,7 +5,7 @@ const common = {
   height: 22,
   viewBox: "0 0 22 22",
   fill: "none",
-  stroke: "#1F1A17",
+  stroke: "currentColor",
   strokeWidth: 2.2,
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
@@ -28,14 +28,8 @@ export function NavIcon({ icon }: NavIconProps) {
         </svg>
       );
     case "gacha":
-      return (
-        <svg {...common}>
-          <rect x="3.5" y="3.5" width="15" height="15" rx="3.5" />
-          <circle cx="8" cy="8" r="1" fill="#1F1A17" />
-          <circle cx="14" cy="14" r="1" fill="#1F1A17" />
-          <circle cx="11" cy="11" r="1" fill="#1F1A17" />
-        </svg>
-      );
+      // ガチャは BottomNav でキャラクターの丸いボタンとして描くので、ここでは使わない
+      return null;
     case "kitchenCar":
       return (
         <svg {...common}>

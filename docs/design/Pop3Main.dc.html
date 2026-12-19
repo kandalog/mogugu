@@ -8,96 +8,106 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#1F1A17}a:hover{color:#000}
+a{color:#16181D}a:hover{color:#000}
 button{font-family:inherit;cursor:pointer}
+.bite{-webkit-mask:radial-gradient(circle 9px at 85% 9%,transparent 96%,#000 100%),radial-gradient(circle 6px at 100% 31%,transparent 96%,#000 100%);-webkit-mask-composite:source-in;mask:radial-gradient(circle 9px at 85% 9%,transparent 96%,#000 100%),radial-gradient(circle 6px at 100% 31%,transparent 96%,#000 100%);mask-composite:intersect}
 .row::-webkit-scrollbar{display:none}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #FFFBF0; color: #1F1A17; font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', sans-serif; font-weight: 500">
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F6F2; color: #16181D; font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-weight: 500">
 
-<header style="background: #FFD84A; border-bottom: 2px solid #1F1A17; padding: 20px 20px 14px; display: flex; flex-direction: column; gap: 6px">
+<header style="background: #FFFFFF; padding: 20px 20px 6px; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<h1 style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 30px; font-weight: 900; line-height: 1; letter-spacing: 0.02em"><svg aria-hidden="true" width="42" height="42" viewBox="3 5 50 50" style="flex: none"><circle cx="28" cy="30" r="23" fill="#FFFFFF" stroke="#1F1A17" stroke-width="2.500"/><circle cx="14.500" cy="34" r="3.400" fill="#FF9DB0"/><circle cx="41.500" cy="34" r="3.400" fill="#FF9DB0"/><circle cx="20" cy="27" r="2.600" fill="#1F1A17"/><circle cx="36" cy="27" r="2.600" fill="#1F1A17"/><path d="M22 35q3 4 6 0q3 4 6 0" fill="none" stroke="#1F1A17" stroke-width="2.200" stroke-linecap="round"/></svg>もぐぐ<span style="font-size: 14px; font-weight: 700; background: #1F1A17; color: #FFFBF0; padding: 6px 8px; border-radius: 999px; letter-spacing: 0">【原宿】</span></h1>
-<a href="Pop3Form.dc.html" style="display: flex; align-items: center; gap: 6px; min-height: 44px; box-sizing: border-box; padding: 0 14px; background: #FFFFFF; border: 2px solid #1F1A17; border-radius: 999px; box-shadow: 2px 2px 0 #1F1A17; font-size: 14px; font-weight: 700; text-decoration: none">
+<h1 style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 30px; font-weight: 900; line-height: 1; letter-spacing: 0.02em"><svg aria-hidden="true" width="42" height="42" viewBox="3 5 50 50" style="flex: none"><circle cx="28" cy="30" r="23" fill="#FFFFFF" stroke="#16181D" stroke-width="2.500"></circle><circle cx="14.500" cy="34" r="3.400" fill="#FF9DB0"></circle><circle cx="41.500" cy="34" r="3.400" fill="#FF9DB0"></circle><circle cx="20" cy="27" r="2.600" fill="#16181D"></circle><circle cx="36" cy="27" r="2.600" fill="#16181D"></circle><path d="M22 35q3 4 6 0q3 4 6 0" fill="none" stroke="#16181D" stroke-width="2.200" stroke-linecap="round"></path></svg>もぐぐ<span style="font-size: 14px; font-weight: 700; background: #FFE4D6; color: #16181D; padding: 6px 8px; border-radius: 999px; letter-spacing: 0">【原宿】</span></h1>
+<a href="Pop3Form.dc.html" style="display: flex; align-items: center; gap: 6px; min-height: 44px; box-sizing: border-box; padding: 0 14px; background: #FFFFFF; border: 1px solid #E4E4DE; border-radius: 999px; box-shadow: 0 1px 2px rgba(22,24,29,0.10); line-height: 1; font-size: 14px; font-weight: 700; text-decoration: none">
 店を教える</a>
 </div>
-<p style="margin: 0; font-size: 13px; font-weight: 700">原宿オフィスまわりの、みんなのごはん帳</p>
+<p style="margin: 0; font-size: 13px; font-weight: 500; color: #5C6068">原宿オフィスまわりの、みんなのごはん帳</p>
 </header>
 
-<section aria-label="絞り込み" style="display: flex; flex-direction: column; gap: 10px; padding: 14px 0 12px; border-bottom: 2px solid #1F1A17; background: #FFFFFF">
-<div class="row" style="display: flex; gap: 8px; padding: 0 20px; overflow-x: auto">
+<section aria-label="絞り込み" style="display: flex; flex-direction: column; gap: 10px; padding: 14px 0 12px; background: linear-gradient(180deg, #FFFFFF 0%, #F6F6F2 100%)">
+<div class="row" style="display: flex; gap: 12px; padding: 2px 20px 0; overflow-x: auto">
 <sc-for list="{{ genres }}" as="g" hint-placeholder-count="6">
-<button onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" style="flex: none; min-height: 44px; padding: 0 16px; border: 2px solid #1F1A17; border-radius: 999px; font-size: 14px; font-weight: 700; background: {{ g.bg }}; color: #1F1A17">{{ g.label }}</button>
+<button onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" style="flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 56px; padding: 0; border: 0; background: transparent; color: #16181D">
+<span class="{{ g.cls }}" style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: {{ g.plate }}; box-shadow: {{ g.ring }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="{{ g.icon }}"></path></svg></span>
+<span style="font-size: 12px; font-weight: 700; line-height: 1.2; white-space: nowrap; color: {{ g.ink }}">{{ g.label }}</span>
+</button>
 </sc-for>
 </div>
 <div class="row" style="display: flex; gap: 8px; padding: 0 20px; overflow-x: auto">
 <sc-for list="{{ conds }}" as="c" hint-placeholder-count="5">
-<button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="flex: none; min-height: 44px; padding: 0 14px; border: 2px dashed #1F1A17; border-radius: 999px; font-size: 13px; font-weight: 700; background: {{ c.bg }}; color: #1F1A17">{{ c.label }}</button>
+<button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 10px; border: 1px solid #E4E4DE; border-radius: 999px; font-size: 13px; font-weight: 700; background: {{ c.tint }}; color: #16181D"><span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: {{ c.dot }}; box-shadow: {{ c.ring }}"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#16181D" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" style="visibility: {{ c.chk }}"><path d="M2.500 6.200l2.300 2.300 4.700-5"></path></svg></span>{{ c.label }}</button>
 </sc-for>
 </div>
 </section>
 
-<main style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px">
+<main style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 16px">
 
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-<a href="Pop3KitchenCar.dc.html" style="display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; background: #BFE8D0; border: 2px solid #1F1A17; border-radius: 16px; box-shadow: 3px 3px 0 #1F1A17; text-decoration: none">
-<span style="font-size: 12px; font-weight: 700">今日のキッチンカー</span>
-<span style="font-size: 14px; font-weight: 900; line-height: 1.5">A：タコライス<br>B：ガパオライス</span>
+<a href="Pop3KitchenCar.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 14px; background: #FFFFFF; border-radius: 20px; box-shadow: 0 1px 2px rgba(22,24,29,0.05), 0 8px 24px rgba(22,24,29,0.07); text-decoration: none">
+<span aria-hidden="true" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px"><span style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #DCF2E3"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v9H2zM14 9h3.500l2.500 3.500V15h-6z"></path><circle cx="6" cy="16" r="1.800" fill="#DCF2E3"></circle><circle cx="16" cy="16" r="1.800" fill="#DCF2E3"></circle></svg></span><span style="display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #FFFFFF"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 2.500l3.500 3.500-3.500 3.500"></path></svg></span></span>
+<span style="font-size: 12px; font-weight: 700; color: #5C6068">今日のキッチンカー</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 900; line-height: 1.4"><span style="flex: none; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #DCF2E3; font-size: 11px; font-weight: 900; line-height: 1">A</span>タコライス</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 900; line-height: 1.4"><span style="flex: none; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #FFE0E4; font-size: 11px; font-weight: 900; line-height: 1">B</span>ガパオライス</span>
 </a>
-<a href="Pop3Gacha.dc.html" style="display: flex; flex-direction: column; justify-content: space-between; gap: 4px; padding: 12px 14px; background: #FFC9D4; border: 2px solid #1F1A17; border-radius: 16px; box-shadow: 3px 3px 0 #1F1A17; text-decoration: none">
+<a href="Pop3Gacha.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 14px; background: #FF7A45; border-radius: 20px; box-shadow: 0 6px 16px rgba(255,122,69,0.30); text-decoration: none">
+<span aria-hidden="true" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px"><svg aria-hidden="true" width="36" height="36" viewBox="3 5 50 50" style="flex: none"><circle cx="28" cy="30" r="23" fill="#FFFFFF" stroke="#16181D" stroke-width="2.500"></circle><circle cx="14.500" cy="34" r="3.400" fill="#FF9DB0"></circle><circle cx="41.500" cy="34" r="3.400" fill="#FF9DB0"></circle><circle cx="20" cy="27" r="2.600" fill="#16181D"></circle><circle cx="36" cy="27" r="2.600" fill="#16181D"></circle><path d="M22 35q3 4 6 0q3 4 6 0" fill="none" stroke="#16181D" stroke-width="2.200" stroke-linecap="round"></path></svg><span style="display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #FFFFFF"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 2.500l3.500 3.500-3.500 3.500"></path></svg></span></span>
 <span style="font-size: 12px; font-weight: 700">迷ったら</span>
 <span style="font-size: 18px; font-weight: 900; line-height: 1.35">ガチャで<br>決める</span>
 </a>
 </div>
 
-<p style="margin: 0; font-size: 13px; font-weight: 700; color: #655C54">{{ countLabel }}</p>
+<p style="margin: 0; font-size: 13px; font-weight: 500; color: #5C6068">{{ countLabel }}</p>
 
 <sc-for list="{{ stores }}" as="s" hint-placeholder-count="4">
-<article style="display: flex; flex-direction: column; gap: 12px; padding: 14px; background: #FFFFFF; border: 2px solid #1F1A17; border-radius: 16px; box-shadow: 3px 3px 0 #1F1A17">
+<article style="flex: none; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(22,24,29,0.05), 0 8px 24px rgba(22,24,29,0.07)">
 <sc-if value="{{ s.hasImg }}" hint-placeholder-val="{{ false }}">
-<img src="{{ s.img }}" alt="{{ s.alt }}" style="display: block; width: 100%; height: 132px; object-fit: cover; box-sizing: border-box; border: 2px solid #1F1A17; border-radius: 12px">
+<div style="position: relative">
+<img src="{{ s.img }}" alt="{{ s.alt }}" style="display: block; width: 100%; height: 236px; object-fit: cover">
+<span style="position: absolute; left: 12px; top: 12px; display: flex; align-items: center; min-height: 28px; padding: 0 11px; background: rgba(255,255,255,0.94); color: #16181D; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1">{{ s.genre }}</span>
+<span style="position: absolute; right: 12px; top: 12px; display: flex; align-items: center; min-height: 28px; padding: 0 11px; background: rgba(255,255,255,0.94); color: #16181D; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1">{{ s.walkLabel }}</span>
+</div>
 </sc-if>
 <sc-if value="{{ s.noImg }}" hint-placeholder-val="{{ false }}">
-<div style="height: 132px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: #F3EBD3; border: 2px solid #1F1A17; border-radius: 12px">
-<svg aria-hidden="true" width="52" height="52" viewBox="3 5 50 50" style="flex: none"><circle cx="28" cy="30" r="23" fill="#FFFFFF" stroke="#1F1A17" stroke-width="2.500"/><circle cx="14.500" cy="34" r="3.400" fill="#FF9DB0"/><circle cx="41.500" cy="34" r="3.400" fill="#FF9DB0"/><circle cx="20" cy="27" r="2.600" fill="#1F1A17"/><circle cx="36" cy="27" r="2.600" fill="#1F1A17"/><path d="M22 35q3 4 6 0q3 4 6 0" fill="none" stroke="#1F1A17" stroke-width="2.200" stroke-linecap="round"/></svg>
-<span style="font-size: 12px; font-weight: 700; color: #655C54">写真はまだありません</span>
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: #EDEDE8">
+<svg aria-hidden="true" width="36" height="36" viewBox="3 5 50 50" style="flex: none"><circle cx="28" cy="30" r="23" fill="#FFFFFF" stroke="#16181D" stroke-width="2.500"></circle><circle cx="14.500" cy="34" r="3.400" fill="#FF9DB0"></circle><circle cx="41.500" cy="34" r="3.400" fill="#FF9DB0"></circle><circle cx="20" cy="27" r="2.600" fill="#16181D"></circle><circle cx="36" cy="27" r="2.600" fill="#16181D"></circle><path d="M22 35q3 4 6 0q3 4 6 0" fill="none" stroke="#16181D" stroke-width="2.200" stroke-linecap="round"></path></svg>
+<span style="font-size: 12px; font-weight: 500; color: #5C6068">写真はまだありません</span>
+<span style="margin-left: auto; font-size: 12px; font-weight: 700; color: #16181D">{{ s.genre }}・{{ s.walkLabel }}</span>
 </div>
 </sc-if>
-<div style="display: flex; gap: 12px">
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<h2 style="margin: 0; font-size: 17px; font-weight: 900; line-height: 1.3">{{ s.name }}</h2>
-<p style="margin: 0; font-size: 13px; font-weight: 700; color: #655C54">{{ s.meta }}</p>
-<p style="margin: 0; font-size: 14px; line-height: 1.5">{{ s.comment }}</p>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px">
-<a href="https://maps.google.com/" style="display: flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700">マップで開く</a>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 8px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; min-width: 0; font-size: 19px; font-weight: 900; line-height: 1.3">{{ s.name }}</h2>
+<span style="flex: none; font-size: 13px; font-weight: 500; color: #5C6068">{{ s.price }}</span>
 </div>
-</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6">{{ s.comment }}</p>
+<a href="https://maps.google.com/" style="align-self: flex-start; display: flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; font-weight: 700"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20s6-5.600 6-10a6 6 0 0 0-12 0c0 4.400 6 10 6 10z"></path><circle cx="11" cy="10" r="2"></circle></svg>マップで開く</a>
 </div>
 </article>
 </sc-for>
 
 <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
-<div style="padding: 28px 16px; border: 2px dashed #1F1A17; border-radius: 16px; text-align: center; display: flex; flex-direction: column; gap: 6px">
+<div style="padding: 28px 16px; border: 1px dashed #B5B7AF; border-radius: 20px; text-align: center; display: flex; flex-direction: column; gap: 6px">
 <p style="margin: 0; font-size: 16px; font-weight: 900">この条件のお店はまだありません</p>
-<p style="margin: 0; font-size: 13px; color: #655C54; font-weight: 700">知っているお店があれば「店を教える」から送ってください</p>
+<p style="margin: 0; font-size: 13px; color: #5C6068; font-weight: 500">知っているお店があれば「店を教える」から送ってください</p>
 </div>
 </sc-if>
 </main>
 
-<nav aria-label="メニュー" style="display: flex; gap: 2px; padding: 8px 8px 10px; background: #FFFFFF; border-top: 2px solid #1F1A17">
-<a href="Pop3Main.dc.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 50px; border-radius: 12px; font-size: 11px; font-weight: 700; text-decoration: none; background: #FFD84A">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#1F1A17" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h14M4 11h14M4 16h14"/></svg>一覧</a>
-<a href="Pop3Chizu.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 50px; border-radius: 12px; font-size: 11px; font-weight: 700; text-decoration: none;">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#1F1A17" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20s6-5.600 6-10a6 6 0 0 0-12 0c0 4.400 6 10 6 10z"/><circle cx="11" cy="10" r="2"/></svg>マップ</a>
-<a href="Pop3Gacha.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 50px; border-radius: 12px; font-size: 11px; font-weight: 700; text-decoration: none;">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#1F1A17" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="15" height="15" rx="3.500"/><circle cx="8" cy="8" r="1" fill="#1F1A17"/><circle cx="14" cy="14" r="1" fill="#1F1A17"/><circle cx="11" cy="11" r="1" fill="#1F1A17"/></svg>ガチャ</a>
-<a href="Pop3KitchenCar.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 50px; border-radius: 12px; font-size: 11px; font-weight: 700; text-decoration: none;">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#1F1A17" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v9H2zM14 9h3.500l2.500 3.500V15h-6z"/><circle cx="6" cy="16" r="1.800" fill="#FFFFFF"/><circle cx="16" cy="16" r="1.800" fill="#FFFFFF"/></svg>キッチンカー</a>
-<a href="Pop3Osusume.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 50px; border-radius: 12px; font-size: 11px; font-weight: 700; text-decoration: none;">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#1F1A17" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l2.500 5.200 5.500.800-4 4 1 5.600-5-2.700-5 2.700 1-5.600-4-4 5.500-.800z"/></svg>おすすめ</a>
+<nav aria-label="メニュー" style="position: relative; z-index: 2; display: flex; gap: 2px; padding: 8px 10px 12px; background: #FFFFFF; border-top: 1px solid #E4E4DE">
+<a href="Pop3Main.dc.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 50px; border-radius: 12px; font-size: 11px; font-weight: 700; color: #16181D; text-decoration: none; background: #FFE4D6">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h14M4 11h14M4 16h14"></path></svg>一覧</a>
+<a href="Pop3Chizu.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 50px; border-radius: 12px; font-size: 11px; font-weight: 700; color: #5C6068; text-decoration: none;">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20s6-5.600 6-10a6 6 0 0 0-12 0c0 4.400 6 10 6 10z"></path><circle cx="11" cy="10" r="2"></circle></svg>マップ</a>
+<a href="Pop3Gacha.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; min-height: 50px; font-size: 11px; font-weight: 900; color: #16181D; text-decoration: none">
+<span style="display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; margin-top: -34px; border-radius: 50%; background: #FF7A45; border: 4px solid #FFFFFF; box-shadow: 0 6px 16px rgba(255,122,69,0.38)"><svg aria-hidden="true" width="38" height="38" viewBox="3 5 50 50" style="flex: none"><circle cx="28" cy="30" r="23" fill="#FFFFFF" stroke="#16181D" stroke-width="2.500"></circle><circle cx="14.500" cy="34" r="3.400" fill="#FF9DB0"></circle><circle cx="41.500" cy="34" r="3.400" fill="#FF9DB0"></circle><circle cx="20" cy="27" r="2.600" fill="#16181D"></circle><circle cx="36" cy="27" r="2.600" fill="#16181D"></circle><path d="M22 35q3 4 6 0q3 4 6 0" fill="none" stroke="#16181D" stroke-width="2.200" stroke-linecap="round"></path></svg></span>もぐぐる</a>
+<a href="Pop3KitchenCar.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 50px; border-radius: 12px; font-size: 11px; font-weight: 700; color: #5C6068; text-decoration: none;">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v9H2zM14 9h3.500l2.500 3.500V15h-6z"></path><circle cx="6" cy="16" r="1.800" fill="#FFFFFF"></circle><circle cx="16" cy="16" r="1.800" fill="#FFFFFF"></circle></svg>キッチンカー</a>
+<a href="Pop3Osusume.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 50px; border-radius: 12px; font-size: 11px; font-weight: 700; color: #5C6068; text-decoration: none;">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l2.500 5.200 5.500.800-4 4 1 5.600-5-2.700-5 2.700 1-5.600-4-4 5.500-.800z"></path></svg>おすすめ</a>
 </nav>
 </div>
 </x-dc>
@@ -108,19 +118,31 @@ class Component extends DCLogic {
     this.state = { genre: 'すべて', conds: {}, liked: {} };
   }
   renderVals() {
+    const v = this.baseVals();
+    const ICONS = {"すべて": "M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z", "カレー": "M3 14h18a9 6 0 0 1-18 0zM7 14a5 5 0 0 1 10 0M12 4v2.500M8.500 5l.800 2M15.500 5l-.800 2", "麺": "M3 12h18a9 7.500 0 0 1-18 0zM8 12V5M12 12V3.500M16 12V5", "定食": "M3 6h18v13H3zM6.500 12.500h6a3 3 0 0 1-6 0zM15.500 10h2.500M15.500 13h2.500M15.500 16h2.500", "中華": "M3 16h18M4.500 16a7.500 7 0 0 1 15 0M12 9V6.500M8.500 10l-1-2M15.500 10l1-2M5 19h14", "カフェ": "M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10.500h1.500a2.500 2.500 0 0 1 0 5H16M8.500 3.500v2.500M12.500 3.500v2.500", "キッチンカー": "M2 7h12v9H2zM14 10h4l3 3.500V16h-7zM5 19h2.500M16 19h2.500M5 10.500h6", "そのほか": "M6 12h.010M12 12h.010M18 12h.010"};
+    const plate = (g) => ({ ...g, cls: g.on ? 'bite' : '', plate: g.on ? '#FF7A45' : '#FFFFFF', ring: g.on ? 'none' : 'inset 0 0 0 1px #E4E4DE', ink: g.on ? '#16181D' : '#5C6068', icon: ICONS[g.label] || ICONS['そのほか'] });
+    const toggle = (c) => ({ ...c, tint: c.on ? '#FFE4D6' : '#FFFFFF', dot: c.on ? '#FF7A45' : '#FFFFFF', ring: c.on ? 'none' : 'inset 0 0 0 1.5px #B5B7AF', chk: c.on ? 'visible' : 'hidden' });
+    if (v.genres) v.genres = v.genres.map(plate);
+    if (v.conds) v.conds = v.conds.map(toggle);
+    if (v.prices) v.prices = v.prices.map(toggle);
+    if (v.days) v.days = v.days.map((d, i) => ({ ...d, cls: d.on ? 'bite' : '', plate: d.on ? '#FF7A45' : '#F6F6F2', sub: i === 0 ? '今日' : '　', dotA: v.week[i].a === '出店なし' ? '#D5D6CF' : '#3FAE74', dotB: v.week[i].b === '出店なし' ? '#D5D6CF' : '#F0708A' }));
+    if (v.spots) v.spots = v.spots.map((s) => ({ ...s, line: s.off ? 'この日はお休みです' : s.car, lineFg: s.off ? '#5C6068' : '#16181D', arrow: s.off ? 'hidden' : 'visible' }));
+    return v;
+  }
+  baseVals() {
     const st = this.state;
     const all = [
-      { id: 1, name: 'かどのカレー店', genre: 'カレー', stamp: 'カ', stampBg: '#FFD84A', price: '〜1,000円', cheap: true, walk: 4, comment: 'スパイス強め。ランチはごはん大盛り無料。', tags: ['一人向け', '早い'], likes: 12 },
-      { id: 2, name: 'うらはら麺処', genre: '麺', stamp: '麺', stampBg: '#FFC9D4', price: '〜1,000円', cheap: true, walk: 6, comment: 'つるっとした麺。12時を過ぎると並びます。', tags: ['一人向け'], likes: 9 },
-      { id: 3, name: 'たけした定食', genre: '定食', stamp: '定', stampBg: '#BFE8D0', price: '1,000〜1,500円', cheap: false, walk: 3, comment: '日替わりの焼き魚が安定。席が広いです。', tags: ['大人数OK', '来客向け'], likes: 15 },
-      { id: 4, name: '明治通り飯店', genre: '中華', stamp: '中', stampBg: '#FFB8A8', price: '1,000〜1,500円', cheap: false, walk: 5, comment: '麻婆豆腐のセットが人気。円卓あり。', tags: ['大人数OK', '早い'], likes: 7 },
-      { id: 5, name: 'キャットストリート珈琲', genre: 'カフェ', stamp: '珈', stampBg: '#BFDDF5', price: '〜1,000円', cheap: true, walk: 7, comment: 'バーガーのテイクアウトが便利です。', tags: ['テイクアウト', '一人向け'], likes: 5 },
-      { id: 6, name: 'おもて串焼き', genre: '定食', stamp: '串', stampBg: '#FFD84A', price: '3,000円〜', cheap: false, walk: 8, comment: '夜の歓迎会向き。コースは予約がおすすめ。', tags: ['大人数OK', '来客向け'], likes: 11 }
+      { id: 1, name: 'かどのカレー店', genre: 'カレー', stamp: 'カ', stampBg: '#FF7A45', price: '〜1,000円', cheap: true, walk: 4, comment: 'スパイス強め。ランチはごはん大盛り無料。', tags: ['一人向け', '早い'], likes: 12 },
+      { id: 2, name: 'うらはら麺処', genre: '麺', stamp: '麺', stampBg: '#FFE0E4', price: '〜1,000円', cheap: true, walk: 6, comment: 'つるっとした麺。12時を過ぎると並びます。', tags: ['一人向け'], likes: 9 },
+      { id: 3, name: 'たけした定食', genre: '定食', stamp: '定', stampBg: '#DCF2E3', price: '1,000〜1,500円', cheap: false, walk: 3, comment: '日替わりの焼き魚が安定。席が広いです。', tags: ['大人数OK', '来客向け'], likes: 15 },
+      { id: 4, name: '明治通り飯店', genre: '中華', stamp: '中', stampBg: '#FFD8CC', price: '1,000〜1,500円', cheap: false, walk: 5, comment: '麻婆豆腐のセットが人気。円卓あり。', tags: ['大人数OK', '早い'], likes: 7 },
+      { id: 5, name: 'キャットストリート珈琲', genre: 'カフェ', stamp: '珈', stampBg: '#DDEBFA', price: '〜1,000円', cheap: true, walk: 7, comment: 'バーガーのテイクアウトが便利です。', tags: ['テイクアウト', '一人向け'], likes: 5 },
+      { id: 6, name: 'おもて串焼き', genre: '定食', stamp: '串', stampBg: '#FF7A45', price: '3,000円〜', cheap: false, walk: 8, comment: '夜の歓迎会向き。コースは予約がおすすめ。', tags: ['大人数OK', '来客向け'], likes: 11 }
     ];
     const PHOTOS = {
-      1: ['/_blob/620d7606f38f3490f7932a262e069f8a', 'チキンカレーとごはん'],
-      2: ['/_blob/76fa993eea641876cb5573fc651fceee', 'ねぎとしょうがをのせたうどん'],
-      5: ['/_blob/7baeb9031bf0ab22be99c90508f1ff0f', 'ハンバーガーとポテト']
+      1: ['/_blob/84d721e38647a2792a68746658a53b49', 'チキンカレーとごはん'],
+      2: ['/_blob/cfe77421637ec108749066ffcd82aec9', 'ねぎとしょうがをのせたうどん'],
+      5: ['/_blob/40b06b7728bd83d3b246da533774ba92', 'ハンバーガーとポテト']
     };
     const condDefs = [
       { key: 'cheap', label: '〜1,000円', test: (s) => s.cheap },
@@ -138,22 +160,23 @@ class Component extends DCLogic {
           hasImg: !!PHOTOS[s.id],
           noImg: !PHOTOS[s.id],
           meta: s.genre + '・' + s.price + '・徒歩' + s.walk + '分',
+          walkLabel: '徒歩' + s.walk + '分',
           tags: s.tags.map((t) => ({ t })),
           liked,
           likes: s.likes + (liked ? 1 : 0),
-          likeBg: liked ? '#FFC9D4' : '#FFFFFF',
+          likeBg: liked ? '#FFE0E4' : '#FFFFFF',
           like: () => this.setState({ liked: { ...st.liked, [s.id]: !liked } })
         };
       });
     return {
       genres: ['すべて', 'カレー', '麺', '定食', '中華', 'カフェ'].map((label) => ({
         label, on: st.genre === label,
-        bg: st.genre === label ? '#FFD84A' : '#FFFFFF',
+        bg: st.genre === label ? '#FF7A45' : '#FFFFFF',
         pick: () => this.setState({ genre: label })
       })),
       conds: condDefs.map((c) => ({
         label: c.label, on: !!st.conds[c.key],
-        bg: st.conds[c.key] ? '#BFE8D0' : '#FFFFFF',
+        bg: st.conds[c.key] ? '#DCF2E3' : '#FFFFFF',
         pick: () => this.setState({ conds: { ...st.conds, [c.key]: !st.conds[c.key] } })
       })),
       stores,
