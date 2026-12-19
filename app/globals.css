@@ -31,14 +31,6 @@
   --color-error-bg: #fdecea;
   --color-error-line: #f1b5af;
 
-  /* TODO: 画面を新しいデザインに直し終えたら消す（古い名前） */
-  --color-yellow: #ffe4d6;
-  --color-sand: #edede8;
-  --color-sand-line: #e4e4de;
-  --shadow-pop-sm: var(--shadow-button);
-  --shadow-pop: var(--shadow-card);
-  --shadow-pop-lg: var(--shadow-card);
-
   --font-sans:
     var(--font-zen-kaku), "Hiragino Sans", "Noto Sans JP", sans-serif;
 
