@@ -28,7 +28,7 @@ export type GachaGenre = (typeof GACHA_GENRES)[number];
 export const KITCHEN_CAR_SPOT_IDS = ["A", "B"] as const;
 export type KitchenCarSpotId = (typeof KITCHEN_CAR_SPOT_IDS)[number];
 
-/** 原宿オフィス（原宿ソフィアビル、神宮前6-10-11）の位置。地図の中心とオフィスの名札に使う */
-export const OFFICE_LOCATION = { lat: 35.667499, lng: 139.705015 } as const;
+/** 地図の基準地点（THE NORTH FACE、原宿ソフィアビル、神宮前6-10-11）の位置。地図の中心と THE NORTH FACE の名札に使う */
+export const BASE_LOCATION = { lat: 35.667499, lng: 139.705015 } as const;
 
 export const APP_NAME = "もぐぐ【原宿】";

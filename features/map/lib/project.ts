@@ -5,7 +5,7 @@ export const PIN_AREA = { left: 12, right: 88, top: 14, bottom: 56 } as const;
 
 /**
  * 緯度経度を、イメージ地図の上の位置（%）に変換する関数を作る。
- * 全部の点（とオフィス）が PIN_AREA に収まるように縮尺を決める。
+ * 全部の点（と THE NORTH FACE）が PIN_AREA に収まるように縮尺を決める。
  */
 export function createProjector(points: LatLng[], area = PIN_AREA) {
   const lats = points.map((p) => p.lat);

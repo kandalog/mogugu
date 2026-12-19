@@ -17,7 +17,7 @@ import {
   useAdvancedMarkerRef,
   useMap,
 } from "@vis.gl/react-google-maps";
-import { OFFICE_LOCATION } from "@/lib/constants";
+import { BASE_LOCATION } from "@/lib/constants";
 import { googlePlaceIdOf } from "../lib/points";
 import type {
   GoogleMapViewProps,
@@ -44,11 +44,11 @@ export function GoogleMapView({
   // 地図にもともとあるGoogleのお店のアイコンを押したときの、そのお店の Place ID
   const [googlePlace, setGooglePlace] = useState<string | null>(null);
   const selectedPoint = points.find((p) => p.id === selectedId) ?? null;
-  // 開いたときの地図の中心：URLで指定されたピン（なければオフィス）。あとから選び直しても使わない
+  // 開いたときの地図の中心：URLで指定されたピン（なければ THE NORTH FACE）。あとから選び直しても使わない
   const [initialCenter] = useState(() =>
     selectedPoint
       ? { lat: selectedPoint.lat, lng: selectedPoint.lng }
-      : OFFICE_LOCATION,
+      : BASE_LOCATION,
   );
   // URLで指定されて開いたピンの吹き出しだけは、画面に収まるよう地図を動かす。
   // ユーザーがピンを押したあとは、地図を動かさない
@@ -108,11 +108,7 @@ export function GoogleMapView({
           gestureHandling="greedy"
           className="size-full"
         >
-          <AdvancedMarker
-            position={OFFICE_LOCATION}
-            clickable={false}
-            zIndex={1}
-          >
+          <AdvancedMarker position={BASE_LOCATION} clickable={false} zIndex={1}>
             <span className="rounded-full bg-ink px-2 py-1 text-[11px] leading-[1.3] font-bold whitespace-nowrap text-white select-none">
               THE NORTH FACE
             </span>

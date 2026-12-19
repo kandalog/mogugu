@@ -28,7 +28,7 @@ const stores = [
     comment: "原宿駅の目の前のオムライス屋さん。穴場的なお店。",
   },
   {
-    // 神宮前6-9-13。オフィスのすぐ近く。価格帯は未確認
+    // 神宮前6-9-13。THE NORTH FACE のすぐ近く。価格帯は未確認
     name: "まるせい",
     placeId: "ChIJrRXPFKSMGGARC4p_VaW8R_Y",
     genre: "弁当",
@@ -39,7 +39,7 @@ const stores = [
     comment: "種類豊富なお弁当屋さん。",
   },
   {
-    // 神宮前6-8-7。オフィスから約80m
+    // 神宮前6-8-7。THE NORTH FACE から約80m
     name: "やいやい",
     placeId: "ChIJ58lWEKSMGGAR_xFA4N1dNXM",
     genre: null,

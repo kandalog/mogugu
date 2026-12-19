@@ -1,6 +1,6 @@
 "use client";
 
-import { OFFICE_LOCATION } from "@/lib/constants";
+import { BASE_LOCATION } from "@/lib/constants";
 import { createProjector } from "../lib/project";
 import type { MapViewProps } from "../types";
 import { MapPin } from "./MapPin";
@@ -10,8 +10,8 @@ import { MapPin } from "./MapPin";
  * 道や緑は飾りで、ピンの位置だけが実際の緯度経度の並びを表す。
  */
 export function IllustratedMap({ points, selectedId, onSelect }: MapViewProps) {
-  const project = createProjector([OFFICE_LOCATION, ...points]);
-  const office = project(OFFICE_LOCATION);
+  const project = createProjector([BASE_LOCATION, ...points]);
+  const base = project(BASE_LOCATION);
   // 選んだピンを最後に描いて、ほかのピンの名札に隠れないようにする
   const ordered = [...points].sort(
     (a, b) => Number(a.id === selectedId) - Number(b.id === selectedId),
@@ -49,11 +49,11 @@ export function IllustratedMap({ points, selectedId, onSelect }: MapViewProps) {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute z-10 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-paper bg-ink"
-        style={{ left: `${office.x}%`, top: `${office.y}%` }}
+        style={{ left: `${base.x}%`, top: `${base.y}%` }}
       />
       <div
         className="pointer-events-none absolute z-10 -translate-x-1/2 translate-y-[8px] rounded-full bg-ink px-2 py-1 text-[11px] leading-[1.3] font-bold whitespace-nowrap text-white select-none"
-        style={{ left: `${office.x}%`, top: `${office.y}%` }}
+        style={{ left: `${base.x}%`, top: `${base.y}%` }}
       >
         THE NORTH FACE
       </div>
