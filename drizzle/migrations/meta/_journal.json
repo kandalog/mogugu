@@ -22,6 +22,13 @@
       "when": 1797434456193,
       "tag": "0002_add_store_place_id",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797677260670,
+      "tag": "0003_drop_kitchen_car_tables",
+      "breakpoints": true
     }
   ]
 }
