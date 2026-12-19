@@ -1,6 +1,5 @@
 import type { KitchenCarSpotId } from "@/lib/constants";
 import { KITCHEN_CAR_SPOT_IDS } from "@/lib/constants";
-import type { KitchenCarScheduleRow, KitchenCarSpotRow } from "@/lib/schema";
 import { safePhotoUrl } from "./store";
 
 export const WEEKDAY_LABELS = ["月", "火", "水", "木", "金"] as const;
@@ -35,12 +34,47 @@ export type KitchenCarWeekDto = {
   todayIndex: number | null;
 };
 
+/** キッチンカーが来る場所 */
+export type KitchenCarSpot = {
+  id: KitchenCarSpotId;
+  name: string;
+  lat: number;
+  lng: number;
+};
+
+/** 1台のキッチンカーの出店内容 */
+export type KitchenCarEntry = {
+  menu: string;
+  carName: string;
+  price: string | null;
+  hours: string | null;
+  photoUrl: string | null;
+};
+
+/** ある日・ある場所の出店 */
+export type KitchenCarSchedule = KitchenCarEntry & {
+  /** YYYY-MM-DD（日本時間） */
+  date: string;
+  spotId: KitchenCarSpotId;
+};
+
+/** 曜日（1:月〜5:金）ごとの、場所ごとの出店。来ない曜日・場所は書かない */
+export type KitchenCarWeeklyPlan = Record<
+  1 | 2 | 3 | 4 | 5,
+  Partial<Record<KitchenCarSpotId, KitchenCarEntry>>
+>;
+
+/** いつもの曜日でも来ない日（祝日や休み）。spotId を省くと、その日はどの場所にも来ない */
+export type KitchenCarClosedDay = {
+  date: string;
+  spotId?: KitchenCarSpotId;
+  /** メモ（例：元日） */
+  reason?: string;
+};
+
 export interface KitchenCarRepositoryPort {
-  findSpots(): Promise<KitchenCarSpotRow[]>;
-  findSchedulesBetween(
-    from: string,
-    to: string,
-  ): Promise<KitchenCarScheduleRow[]>;
+  findSpots(): Promise<KitchenCarSpot[]>;
+  findSchedulesBetween(from: string, to: string): Promise<KitchenCarSchedule[]>;
 }
 
 const JST_OFFSET_MS = 9 * 60 * 60 * 1000;
@@ -75,20 +109,47 @@ export function getBusinessWeek(now: Date): {
   return { dates, todayIndex };
 }
 
-const isSpotId = (v: string): v is KitchenCarSpotId =>
-  (KITCHEN_CAR_SPOT_IDS as readonly string[]).includes(v);
+/**
+ * 曜日ごとの出店を、from〜to（YYYY-MM-DD、両端を含む）の日付ごとに並べる。
+ * 土日と、休みの日に入っている日・場所は入れない
+ */
+export function expandWeeklyPlan(
+  plan: KitchenCarWeeklyPlan,
+  closedDays: readonly KitchenCarClosedDay[],
+  from: string,
+  to: string,
+): KitchenCarSchedule[] {
+  const schedules: KitchenCarSchedule[] = [];
+  const end = Date.parse(`${to}T00:00:00Z`);
+  for (let t = Date.parse(`${from}T00:00:00Z`); t <= end; t += DAY_MS) {
+    const day = new Date(t).getUTCDay();
+    if (day < 1 || day > 5) continue;
+    const date = toIsoDate(new Date(t));
+    const entries = plan[day as keyof KitchenCarWeeklyPlan];
+    for (const spotId of KITCHEN_CAR_SPOT_IDS) {
+      const entry = entries[spotId];
+      if (!entry) continue;
+      const closed = closedDays.some(
+        (c) =>
+          c.date === date && (c.spotId === undefined || c.spotId === spotId),
+      );
+      if (!closed) schedules.push({ ...entry, date, spotId });
+    }
+  }
+  return schedules;
+}
 
-export function toEntryDto(row: KitchenCarScheduleRow): KitchenCarEntryDto {
+export function toEntryDto(schedule: KitchenCarSchedule): KitchenCarEntryDto {
   return {
-    menu: row.menu,
-    carName: row.carName,
-    price: row.price,
-    hours: row.hours,
-    photoUrl: safePhotoUrl(row.photoUrl),
+    menu: schedule.menu,
+    carName: schedule.carName,
+    price: schedule.price,
+    hours: schedule.hours,
+    photoUrl: safePhotoUrl(schedule.photoUrl),
   };
 }
 
-/** 場所の情報がDBにないときに使う仮の表記 */
+/** 場所の情報がないときに使う仮の表記 */
 const fallbackSpot = (id: KitchenCarSpotId): KitchenCarSpotDto => ({
   id,
   name: "場所は準備中",
@@ -98,8 +159,8 @@ const fallbackSpot = (id: KitchenCarSpotId): KitchenCarSpotDto => ({
 
 export function buildWeek(
   now: Date,
-  spots: KitchenCarSpotRow[],
-  schedules: KitchenCarScheduleRow[],
+  spots: KitchenCarSpot[],
+  schedules: KitchenCarSchedule[],
 ): KitchenCarWeekDto {
   const { dates, todayIndex } = getBusinessWeek(now);
   const spotDtos = KITCHEN_CAR_SPOT_IDS.map((id) => {
@@ -110,9 +171,9 @@ export function buildWeek(
   });
   const days = dates.map((date, i) => {
     const entries = { A: null, B: null } as KitchenCarDayDto["entries"];
-    for (const row of schedules) {
-      if (row.date === date && isSpotId(row.spotId))
-        entries[row.spotId] = toEntryDto(row);
+    for (const schedule of schedules) {
+      if (schedule.date === date)
+        entries[schedule.spotId] = toEntryDto(schedule);
     }
     return {
       date,

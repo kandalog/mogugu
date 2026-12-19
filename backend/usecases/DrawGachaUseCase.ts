@@ -52,8 +52,9 @@ export class DrawGachaUseCase extends BaseUseCase<
         today,
       );
       for (const spotId of KITCHEN_CAR_SPOT_IDS) {
-        const row = schedules.find((s) => s.spotId === spotId);
-        if (row) candidates.push(kitchenCarCandidate(spotId, toEntryDto(row)));
+        const schedule = schedules.find((s) => s.spotId === spotId);
+        if (schedule)
+          candidates.push(kitchenCarCandidate(spotId, toEntryDto(schedule)));
       }
     }
 

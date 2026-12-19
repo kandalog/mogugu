@@ -63,6 +63,5 @@ npm run dev                   # http://localhost:3000
 
 - **Googleマップ**：`NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`（と `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID`）を入れると、マップ画面が実際の Googleマップになります。未設定のときはイメージの地図に、緯度経度の並びどおりにピンを置きます。
 - **Googleフォーム**：`GOOGLE_FORM_ACTION_URL` と各 `GOOGLE_FORM_ENTRY_*` を入れると、「店を教える」の投稿が Googleフォームに送られます。未設定のとき、開発中はサーバーのログに出すだけ、本番では受け付けを止めます。
-- **オフィスの位置**：`lib/constants.ts` の `OFFICE_LOCATION`（仮の値）。
-- **キッチンカー2か所の場所名と位置**：D1 の `kitchen_car_spots` テーブル。
+- **キッチンカーの出店**：場所（A・B）と曜日ごとの出店、休みの日は、DB ではなく `backend/repository/kitchenCarData.ts` で持ちます。今の曜日ごとの出店は仮のデータです。
 - **本番の D1**：`wrangler.jsonc` の `database_id` は仮の値です。

@@ -1,37 +1,33 @@
-import { and, asc, gte, lte } from "drizzle-orm";
-import { BaseRepository } from "@/lib/base/BaseRepository";
 import {
-  kitchenCarSchedules,
-  kitchenCarSpots,
-  type KitchenCarScheduleRow,
-  type KitchenCarSpotRow,
-} from "@/lib/schema";
-import type { KitchenCarRepositoryPort } from "@/backend/domain/kitchenCar";
+  expandWeeklyPlan,
+  type KitchenCarRepositoryPort,
+  type KitchenCarSchedule,
+  type KitchenCarSpot,
+} from "@/backend/domain/kitchenCar";
+import {
+  KITCHEN_CAR_CLOSED_DAYS,
+  KITCHEN_CAR_SPOTS,
+  KITCHEN_CAR_WEEKLY_PLAN,
+} from "./kitchenCarData";
 
-export class KitchenCarRepository
-  extends BaseRepository
-  implements KitchenCarRepositoryPort
-{
-  async findSpots(): Promise<KitchenCarSpotRow[]> {
-    return this.db
-      .select()
-      .from(kitchenCarSpots)
-      .orderBy(asc(kitchenCarSpots.id));
+/**
+ * キッチンカーの場所と出店。ほとんど変わらないので、DB ではなくコードのデータ（kitchenCarData.ts）から返す。
+ * DB に移すときは、この Port を実装したリポジトリに差し替える
+ */
+export class KitchenCarRepository implements KitchenCarRepositoryPort {
+  async findSpots(): Promise<KitchenCarSpot[]> {
+    return KITCHEN_CAR_SPOTS;
   }
 
   async findSchedulesBetween(
     from: string,
     to: string,
-  ): Promise<KitchenCarScheduleRow[]> {
-    return this.db
-      .select()
-      .from(kitchenCarSchedules)
-      .where(
-        and(
-          gte(kitchenCarSchedules.date, from),
-          lte(kitchenCarSchedules.date, to),
-        ),
-      )
-      .orderBy(asc(kitchenCarSchedules.date), asc(kitchenCarSchedules.spotId));
+  ): Promise<KitchenCarSchedule[]> {
+    return expandWeeklyPlan(
+      KITCHEN_CAR_WEEKLY_PLAN,
+      KITCHEN_CAR_CLOSED_DAYS,
+      from,
+      to,
+    );
   }
 }

@@ -35,7 +35,6 @@ const kitchenCars: KitchenCarRepositoryPort = {
     calls.push([from, to]);
     return [
       {
-        id: 1,
         date: from,
         spotId: "B",
         menu: "ガパオ",

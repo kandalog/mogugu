@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { buildWeek, getBusinessWeek } from "./kitchenCar";
+import {
+  buildWeek,
+  expandWeeklyPlan,
+  getBusinessWeek,
+  type KitchenCarEntry,
+  type KitchenCarWeeklyPlan,
+} from "./kitchenCar";
 
 // 日本時間で日時を作る（UTC+9）
 const jst = (iso: string) => new Date(`${iso}+09:00`);
@@ -51,7 +57,6 @@ describe("buildWeek", () => {
       [{ id: "A", name: "広場", lat: 1, lng: 2 }],
       [
         {
-          id: 1,
           date: "2026-12-14",
           spotId: "A",
           menu: "タコライス",
@@ -61,7 +66,6 @@ describe("buildWeek", () => {
           photoUrl: "javascript:alert(1)",
         },
         {
-          id: 2,
           date: "2026-12-15",
           spotId: "B",
           menu: "ガパオ",
@@ -82,5 +86,52 @@ describe("buildWeek", () => {
     expect(week.days[0].entries.B).toBeNull();
     expect(week.days[1]).toMatchObject({ weekday: "火", isToday: true });
     expect(week.days[1].entries.B?.menu).toBe("ガパオ");
+  });
+});
+
+describe("expandWeeklyPlan", () => {
+  const entry = (menu: string): KitchenCarEntry => ({
+    menu,
+    carName: "ワゴン",
+    price: null,
+    hours: null,
+    photoUrl: null,
+  });
+  const plan: KitchenCarWeeklyPlan = {
+    1: { A: entry("月A"), B: entry("月B") },
+    2: { A: entry("火A") },
+    3: {},
+    4: {},
+    5: { B: entry("金B") },
+  };
+  const pick = (list: ReturnType<typeof expandWeeklyPlan>) =>
+    list.map((s) => `${s.date}:${s.spotId}:${s.menu}`);
+
+  it("曜日ごとの出店を日付に並べ、土日と来ない場所は入れない", () => {
+    // 2026-12-18(金) 〜 2026-12-22(火)
+    expect(
+      pick(expandWeeklyPlan(plan, [], "2026-12-18", "2026-12-22")),
+    ).toEqual([
+      "2026-12-18:B:金B",
+      "2026-12-21:A:月A",
+      "2026-12-21:B:月B",
+      "2026-12-22:A:火A",
+    ]);
+  });
+
+  it("休みの日は入れない（場所を省くとその日は全部休み）", () => {
+    const closed = [
+      { date: "2026-12-21", spotId: "B" as const },
+      { date: "2026-12-22", reason: "臨時休み" },
+    ];
+    expect(
+      pick(expandWeeklyPlan(plan, closed, "2026-12-21", "2026-12-22")),
+    ).toEqual(["2026-12-21:A:月A"]);
+  });
+
+  it("from と to が同じ日なら、その日だけ", () => {
+    expect(
+      pick(expandWeeklyPlan(plan, [], "2026-12-21", "2026-12-21")),
+    ).toEqual(["2026-12-21:A:月A", "2026-12-21:B:月B"]);
   });
 });

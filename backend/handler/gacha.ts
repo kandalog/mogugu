@@ -27,7 +27,7 @@ export async function drawGacha(request: NextRequest): Promise<Response> {
     const db = await getDb();
     const usecase = new DrawGachaUseCase(
       new StoreRepository(db),
-      new KitchenCarRepository(db),
+      new KitchenCarRepository(),
     );
     const result = await usecase.execute({ ...parsed.data, now: new Date() });
     return Response.json({ result }, { headers: NO_STORE });

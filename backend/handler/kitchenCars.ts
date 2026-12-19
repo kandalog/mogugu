@@ -1,5 +1,4 @@
 import { connection } from "next/server";
-import { getDb } from "@/lib/db";
 import { KitchenCarRepository } from "@/backend/repository/KitchenCarRepository";
 import { GetKitchenCarWeekUseCase } from "@/backend/usecases/GetKitchenCarWeekUseCase";
 import { internalError, NO_STORE } from "./http";
@@ -8,9 +7,7 @@ import { internalError, NO_STORE } from "./http";
 export async function getKitchenCarWeek(): Promise<Response> {
   await connection();
   try {
-    const usecase = new GetKitchenCarWeekUseCase(
-      new KitchenCarRepository(await getDb()),
-    );
+    const usecase = new GetKitchenCarWeekUseCase(new KitchenCarRepository());
     return Response.json(await usecase.execute({ now: new Date() }), {
       headers: NO_STORE,
     });
