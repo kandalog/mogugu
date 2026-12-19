@@ -10,3 +10,8 @@ export type PageHeaderProps = {
 };
 
 export type NavIconProps = { icon: NavItem["icon"] };
+
+export type BrandHeaderProps = {
+  /** list：下に絞り込みが続く一覧／standalone：エラーや404など、ヘッダーの下がすぐ本文 */
+  variant?: "list" | "standalone";
+};

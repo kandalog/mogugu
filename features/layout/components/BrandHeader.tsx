@@ -1,10 +1,22 @@
 import Link from "next/link";
 import { Character } from "@/components/Character";
+import { cn } from "@/lib/utils";
+import type { BrandHeaderProps } from "../types";
 
-/** 一覧などで使う、大きなロゴと「店を教える」のあるヘッダー */
-export function BrandHeader() {
+/**
+ * 一覧などで使う、大きなロゴと「店を教える」のあるヘッダー。
+ * 下に絞り込みが続く一覧では詰めて、エラーや404では余白をとって下を地の色にぼかす
+ */
+export function BrandHeader({ variant = "list" }: BrandHeaderProps) {
   return (
-    <header className="flex flex-none flex-col gap-1.5 bg-white px-5 pt-5 pb-1.5">
+    <header
+      className={cn(
+        "flex flex-none flex-col gap-1.5 px-5",
+        variant === "list"
+          ? "bg-white pt-5 pb-1.5"
+          : "bg-[linear-gradient(180deg,#FFFFFF_0%,#FFFFFF_50%,var(--color-paper)_100%)] pt-6 pb-4",
+      )}
+    >
       <div className="flex items-center justify-between gap-3">
         <h1 className="m-0 flex min-w-0 items-center gap-2 text-[clamp(22px,7.6vw,30px)] leading-none font-black tracking-[0.02em] whitespace-nowrap">
           <Character size={42} className="size-[clamp(32px,10.7vw,42px)]" />

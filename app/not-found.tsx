@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "ページが見つかりません" }
 export default function NotFound() {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <BrandHeader />
+      <BrandHeader variant="standalone" />
       <NotFoundView />
     </div>
   );

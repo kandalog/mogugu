@@ -22,7 +22,7 @@ export function StorePhoto({
         role="img"
         aria-label="写真はまだありません"
         className={cn(
-          "box-border flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-ink bg-sand",
+          "box-border flex flex-col items-center justify-center gap-1.5 rounded-2xl bg-muted",
           box,
           className,
         )}
@@ -46,7 +46,7 @@ export function StorePhoto({
       loading="lazy"
       onError={() => setFailed(true)}
       className={cn(
-        "box-border block rounded-xl border-2 border-ink object-cover",
+        "box-border block rounded-2xl object-cover",
         box,
         className,
       )}

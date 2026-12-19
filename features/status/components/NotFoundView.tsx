@@ -21,7 +21,7 @@ export function NotFoundView() {
       </p>
       <Link
         href="/"
-        className="mt-2 flex min-h-[54px] w-full items-center justify-center rounded-2xl border-2 border-ink bg-yellow text-base font-black no-underline shadow-pop"
+        className="mt-2 flex min-h-[54px] w-full items-center justify-center rounded-full border border-transparent bg-accent text-base font-black no-underline shadow-accent"
       >
         一覧にもどる
       </Link>

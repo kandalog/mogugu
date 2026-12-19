@@ -103,6 +103,18 @@
   }
 }
 
+/* 選んでいる丸いボタンに付ける、かじったような欠け */
+@utility bite {
+  -webkit-mask:
+    radial-gradient(circle 9px at 85% 9%, transparent 96%, #000 100%),
+    radial-gradient(circle 6px at 100% 31%, transparent 96%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle 9px at 85% 9%, transparent 96%, #000 100%),
+    radial-gradient(circle 6px at 100% 31%, transparent 96%, #000 100%);
+  mask-composite: intersect;
+}
+
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar {

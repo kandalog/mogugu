@@ -21,7 +21,7 @@ export function LoadError({ onRetry, retrying = false }: LoadErrorProps) {
         type="button"
         onClick={onRetry}
         disabled={retrying}
-        className="mt-2 flex min-h-[54px] w-full items-center justify-center rounded-2xl border-2 border-ink bg-yellow text-base font-black text-ink shadow-pop disabled:opacity-60"
+        className="mt-2 flex min-h-[54px] w-full items-center justify-center rounded-full border border-transparent bg-accent text-base font-black text-ink shadow-accent disabled:opacity-60"
       >
         {retrying ? "読み込み中…" : "もう一度読み込む"}
       </button>

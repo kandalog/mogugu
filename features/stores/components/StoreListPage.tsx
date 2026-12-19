@@ -29,25 +29,25 @@ export function StoreListPage() {
     content = (
       <>
         <StoreFilters />
-        <main className="flex min-h-0 flex-1 flex-col gap-3.5 overflow-y-auto px-5 pt-4 pb-5">
+        <main className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 pt-4 pb-6">
           <QuickLinks />
-          <p role="status" className="m-0 text-[13px] font-bold text-sub">
+          <p role="status" className="m-0 text-[13px] text-sub">
             {stores.length}件のお店（新着順）
           </p>
           {stores.map((store) => (
             <StoreCard key={store.id} store={store} />
           ))}
           {stores.length === 0 && (
-            <div className="flex flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-ink px-4 py-7 text-center">
+            <div className="flex flex-col items-center gap-1.5 rounded-[20px] border border-dashed border-line-strong px-4 py-7 text-center">
               <p className="m-0 text-base font-black">
                 この条件のお店はまだありません
               </p>
-              <p className="m-0 text-[13px] font-bold text-sub">
+              <p className="m-0 text-[13px] text-sub">
                 知っているお店があれば「店を教える」から送ってください
               </p>
               <Link
                 href="/submit"
-                className="mt-1 flex min-h-11 items-center rounded-full border-2 border-ink bg-yellow px-5 text-sm font-bold no-underline shadow-pop-sm"
+                className="mt-2 flex min-h-11 items-center rounded-full border border-line bg-white px-5 text-sm font-bold no-underline shadow-button"
               >
                 店を教える
               </Link>
@@ -60,7 +60,9 @@ export function StoreListPage() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <BrandHeader />
+      <BrandHeader
+        variant={!isLoading && (error || !data) ? "standalone" : "list"}
+      />
       {content}
     </div>
   );

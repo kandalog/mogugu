@@ -7,3 +7,9 @@ export type CharacterProps = {
   /** 意味のある画像として読ませたいときだけ渡す。省略時は飾りとして扱う */
   label?: string;
 };
+
+export type GenreIconProps = {
+  /** ジャンル名（「すべて」「キッチンカー」「そのほか」も可） */
+  genre: string;
+  size?: number;
+};

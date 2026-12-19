@@ -1,6 +1,6 @@
 import { Character } from "@/components/Character";
 
-const bar = "animate-skeleton rounded-full border-2 border-sand-line bg-sand";
+const bar = "animate-skeleton rounded-full border border-line bg-muted";
 
 /** 読み込み中：一覧の形をした仮の表示 */
 export function StoreListSkeleton() {
@@ -8,7 +8,7 @@ export function StoreListSkeleton() {
     <>
       <div
         aria-hidden="true"
-        className="flex flex-none flex-col gap-2.5 border-b-2 border-ink bg-white px-5 pt-3.5 pb-3"
+        className="flex flex-none flex-col gap-2.5 border-b border-line bg-white px-5 pt-3.5 pb-3"
       >
         <div className={`${bar} h-11`} />
         <div className="flex gap-2">
@@ -29,19 +29,19 @@ export function StoreListSkeleton() {
           もぐもぐ読み込み中…
         </p>
         <div aria-hidden="true" className="grid grid-cols-2 gap-3">
-          <div className="animate-skeleton h-[84px] rounded-2xl border-2 border-sand-line bg-sand" />
-          <div className="animate-skeleton h-[84px] rounded-2xl border-2 border-sand-line bg-sand" />
+          <div className="animate-skeleton h-[84px] rounded-[20px] border border-line bg-muted" />
+          <div className="animate-skeleton h-[84px] rounded-[20px] border border-line bg-muted" />
         </div>
         {[0, 1].map((i) => (
           <div
             key={i}
             aria-hidden="true"
-            className="animate-skeleton flex flex-col gap-3 rounded-2xl border-2 border-sand-line bg-white p-3.5"
+            className="animate-skeleton flex flex-col gap-3 rounded-[20px] border border-line bg-white p-[18px]"
           >
-            <div className="h-[132px] rounded-xl border-2 border-sand-line bg-sand" />
-            <div className="h-[18px] w-[62%] rounded-full border-2 border-sand-line bg-sand" />
-            <div className="h-3 w-[44%] rounded-full border-2 border-sand-line bg-sand" />
-            <div className="h-3 w-[88%] rounded-full border-2 border-sand-line bg-sand" />
+            <div className="h-[200px] rounded-[14px] bg-muted" />
+            <div className="h-[18px] w-[62%] rounded-full border border-line bg-muted" />
+            <div className="h-3 w-[44%] rounded-full border border-line bg-muted" />
+            <div className="h-3 w-[88%] rounded-full border border-line bg-muted" />
           </div>
         ))}
       </div>
