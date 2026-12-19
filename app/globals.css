@@ -11,6 +11,8 @@
   --color-muted: #edede8;
   --color-off: #d5d6cf;
   --color-faint: #8e9088;
+  /* 入力欄の例文。白地で読める濃さ */
+  --color-placeholder: #70747c;
 
   /* 差し色。オレンジが主役で、薄いオレンジは選んでいる状態に使う */
   --color-accent: #ff7a45;
@@ -119,6 +121,18 @@
   mask:
     radial-gradient(circle 9px at 85% 9%, transparent 96%, #000 100%),
     radial-gradient(circle 6px at 100% 31%, transparent 96%, #000 100%);
+  mask-composite: intersect;
+}
+
+/* キッチンカーの札：写真と文字の境目（左から88px）の上下を半円にくり抜く */
+@utility ticket {
+  -webkit-mask:
+    radial-gradient(circle 9px at 88px 0, transparent 96%, #000 100%),
+    radial-gradient(circle 9px at 88px 100%, transparent 96%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle 9px at 88px 0, transparent 96%, #000 100%),
+    radial-gradient(circle 9px at 88px 100%, transparent 96%, #000 100%);
   mask-composite: intersect;
 }
 

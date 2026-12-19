@@ -98,7 +98,7 @@ function KitchenCarWeek({ week }: KitchenCarWeekProps) {
                 <span
                   className={cn(
                     "flex size-[46px] items-center justify-center rounded-full text-lg leading-none font-black",
-                    on ? "bg-accent" : "bg-paper",
+                    on ? "bite bg-accent" : "bg-paper",
                   )}
                 >
                   {d.weekday}
@@ -128,7 +128,8 @@ function KitchenCarWeek({ week }: KitchenCarWeekProps) {
           return (
             <div
               key={spot.id}
-              className="drop-shadow-[0_6px_14px_rgba(22,24,29,0.10)]"
+              // 切り欠きの mask でボタンのフォーカス枠も切れるので、外側に枠を出す
+              className="rounded-[20px] drop-shadow-[0_6px_14px_rgba(22,24,29,0.10)] has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink"
             >
               <button
                 type="button"
@@ -141,7 +142,7 @@ function KitchenCarWeek({ week }: KitchenCarWeekProps) {
                   setOpenSpot(spot.id);
                 }}
                 aria-haspopup="dialog"
-                className="flex min-h-[104px] w-full items-stretch overflow-hidden rounded-[20px] border-0 bg-white p-0 text-left text-ink"
+                className="ticket flex min-h-[104px] w-full items-stretch overflow-hidden rounded-[20px] border-0 bg-white p-0 text-left text-ink focus-visible:outline-none"
               >
                 <span className="relative w-[88px] flex-none overflow-hidden border-r-2 border-dashed border-ink/28 bg-muted">
                   {entry?.photoUrl && (

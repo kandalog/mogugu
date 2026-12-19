@@ -61,7 +61,7 @@ export function StoreListPage() {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <BrandHeader
-        variant={!isLoading && (error || !data) ? "standalone" : "list"}
+        variant={isLoading ? "loading" : error || !data ? "standalone" : "list"}
       />
       {content}
     </div>

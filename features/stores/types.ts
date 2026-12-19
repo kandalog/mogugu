@@ -24,6 +24,8 @@ export type StorePhotoProps = {
   /** "wide"：カードの上に横長で出す／"square"：マップの詳細で左に小さく出す */
   variant?: "wide" | "square";
   className?: string;
+  /** 写真がないときの板だけに足すクラス */
+  emptyClassName?: string;
 };
 
 export type ConditionChipProps = {

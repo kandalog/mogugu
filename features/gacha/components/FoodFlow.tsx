@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { GenreIcon } from "@/components/GenreIcon";
 import { useStores } from "@/features/stores/hooks/useStores";
 import { cn } from "@/lib/utils";
@@ -49,9 +50,11 @@ const TILE_COLORS = ["bg-peach", "bg-mint", "bg-pink", "bg-sky", "bg-muted"];
 /** ガチャを引く前の、料理の写真がゆっくり流れる飾り。写真のあるお店がなければ色の板を流す */
 export function FoodFlow() {
   const { data } = useStores();
+  // 読み込めなかった写真は外して、壊れた画像が流れないようにする
+  const [broken, setBroken] = useState<ReadonlySet<string>>(new Set());
   const photos = (data?.stores ?? [])
     .map((s) => s.photoUrl)
-    .filter((url): url is string => !!url);
+    .filter((url): url is string => !!url && !broken.has(url));
 
   return (
     <div
@@ -85,6 +88,7 @@ export function FoodFlow() {
                   src={photo}
                   alt=""
                   loading="lazy"
+                  onError={() => setBroken((b) => new Set(b).add(photo))}
                   className={cn(box, "object-cover")}
                   style={{ height: h }}
                 />

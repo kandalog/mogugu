@@ -34,7 +34,7 @@ const EMPTY: SubmissionInput = {
 };
 
 const inputClass =
-  "box-border min-h-[52px] w-full rounded-[14px] border border-faint bg-white px-4 py-3 font-[inherit] text-base font-medium text-ink placeholder:text-sub/70 aria-[invalid=true]:border-error";
+  "box-border min-h-[52px] w-full rounded-[14px] border border-faint bg-white px-4 py-3 font-[inherit] text-base font-medium text-ink placeholder:text-placeholder focus-visible:outline-accent/45 focus-visible:outline-offset-1 aria-[invalid=true]:border-error";
 
 /** 店を教える：新しい店の投稿フォーム。送信後はお礼を出し、続けてもう1軒送れる */
 export function SubmitPage() {

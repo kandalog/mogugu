@@ -14,6 +14,7 @@ export function BrandHeader({ variant = "list" }: BrandHeaderProps) {
         "flex flex-none flex-col gap-1.5 px-5",
         variant === "list" && "bg-white pt-5 pb-1.5",
         variant === "map" && "bg-white pt-6 pb-4",
+        variant === "loading" && "border-b border-line bg-white pt-6 pb-4",
         variant === "standalone" &&
           "bg-[linear-gradient(180deg,#FFFFFF_0%,#FFFFFF_50%,var(--color-paper)_100%)] pt-6 pb-4",
       )}

@@ -11,6 +11,7 @@ export function StorePhoto({
   alt,
   variant = "wide",
   className,
+  emptyClassName,
 }: StorePhotoProps) {
   const [failed, setFailed] = useState(false);
   const box =
@@ -28,6 +29,7 @@ export function StorePhoto({
           radius,
           box,
           className,
+          emptyClassName,
         )}
       >
         <Character size={variant === "wide" ? 52 : 48} />

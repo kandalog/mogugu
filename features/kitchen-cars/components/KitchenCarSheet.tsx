@@ -57,7 +57,8 @@ export function KitchenCarSheet({
           <StorePhoto
             src={selected.entry.photoUrl}
             alt={`${selected.entry.menu}の写真`}
-            className="h-auto aspect-video"
+            className="aspect-video h-auto rounded-xl"
+            emptyClassName="border border-dashed border-line-strong"
           />
           <p className="m-0 text-sm leading-[1.7] font-bold">
             値段：{selected.entry.price ?? "未定"}　時間：
