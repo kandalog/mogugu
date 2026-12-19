@@ -21,7 +21,7 @@ export function StoreCard({ store }: StoreCardProps) {
     <article className="flex flex-none flex-col overflow-hidden rounded-card bg-white shadow-card">
       {hasPhoto ? (
         <div className="relative">
-          {/* 管理者が足す任意のURLを表示するため、next/image ではなく img を使う */}
+          {/* 写真の URL は環境ごとにドメインが変わるため、next/image ではなく img を使う */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={store.photoUrl ?? undefined}

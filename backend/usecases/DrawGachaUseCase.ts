@@ -29,6 +29,8 @@ export class DrawGachaUseCase extends BaseUseCase<
   constructor(
     private readonly stores: StoreRepositoryPort,
     private readonly kitchenCars: KitchenCarRepositoryPort,
+    /** 写真の URL の先頭（環境ごと）。null なら写真を出さない */
+    private readonly imageBaseUrl: string | null,
   ) {
     super();
   }
@@ -40,7 +42,7 @@ export class DrawGachaUseCase extends BaseUseCase<
     random,
   }: DrawGachaInput): Promise<GachaResultDto> {
     const candidates: GachaCandidate[] = (await this.stores.findAll()).map(
-      (row) => storeCandidate(toStoreDto(row)),
+      (row) => storeCandidate(toStoreDto(row, this.imageBaseUrl)),
     );
 
     // 今日のキッチンカーも候補に入れる（土日は出店がないので入れない）

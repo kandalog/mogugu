@@ -15,7 +15,8 @@ export const stores = sqliteTable("stores", {
   walkMinutes: integer("walk_minutes"),
   lat: real("lat"),
   lng: real("lng"),
-  photoUrl: text("photo_url"),
+  /** 写真の R2 のキー（例：stores/1.jpg）。URL は環境ごとに組み立てる */
+  imageKey: text("image_key"),
   isRecommended: integer("is_recommended", { mode: "boolean" })
     .notNull()
     .default(false),

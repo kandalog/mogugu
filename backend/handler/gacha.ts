@@ -5,6 +5,7 @@ import { getDb } from "@/lib/db";
 import { KitchenCarRepository } from "@/backend/repository/KitchenCarRepository";
 import { StoreRepository } from "@/backend/repository/StoreRepository";
 import { DrawGachaUseCase } from "@/backend/usecases/DrawGachaUseCase";
+import { readImageBaseUrl } from "@/backend/domain/image";
 import { internalError, jsonError, NO_STORE } from "./http";
 
 const querySchema = z.object({
@@ -28,6 +29,7 @@ export async function drawGacha(request: NextRequest): Promise<Response> {
     const usecase = new DrawGachaUseCase(
       new StoreRepository(db),
       new KitchenCarRepository(),
+      readImageBaseUrl(process.env),
     );
     const result = await usecase.execute({ ...parsed.data, now: new Date() });
     return Response.json({ result }, { headers: NO_STORE });

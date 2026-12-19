@@ -1,6 +1,6 @@
 import type { KitchenCarSpotId } from "@/lib/constants";
 import { KITCHEN_CAR_SPOT_IDS } from "@/lib/constants";
-import { safePhotoUrl } from "./store";
+import { safeImageUrl } from "./image";
 
 export const WEEKDAY_LABELS = ["月", "火", "水", "木", "金"] as const;
 export type WeekdayLabel = (typeof WEEKDAY_LABELS)[number];
@@ -145,7 +145,7 @@ export function toEntryDto(schedule: KitchenCarSchedule): KitchenCarEntryDto {
     carName: schedule.carName,
     price: schedule.price,
     hours: schedule.hours,
-    photoUrl: safePhotoUrl(schedule.photoUrl),
+    photoUrl: safeImageUrl(schedule.photoUrl),
   };
 }
 

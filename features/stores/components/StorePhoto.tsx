@@ -43,7 +43,7 @@ export function StorePhoto({
   }
 
   return (
-    // 管理者が足す任意のURLを表示するため、next/image ではなく img を使う
+    // 写真の URL は環境ごとにドメインが変わるため、next/image ではなく img を使う
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={src}

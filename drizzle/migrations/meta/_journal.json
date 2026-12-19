@@ -29,6 +29,13 @@
       "when": 1797677260670,
       "tag": "0003_drop_kitchen_car_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797684922365,
+      "tag": "0004_rename_photo_url_to_image_key",
+      "breakpoints": true
     }
   ]
 }

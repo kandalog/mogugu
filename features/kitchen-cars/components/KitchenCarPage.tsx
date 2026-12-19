@@ -146,7 +146,7 @@ function KitchenCarWeek({ week }: KitchenCarWeekProps) {
               >
                 <span className="relative w-[88px] flex-none overflow-hidden border-r-2 border-dashed border-ink/28 bg-muted">
                   {entry?.photoUrl && (
-                    // 管理者が足す任意のURLを表示するため、next/image ではなく img を使う
+                    // コードに書いた任意の URL の写真を表示するため、next/image ではなく img を使う
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={entry.photoUrl}

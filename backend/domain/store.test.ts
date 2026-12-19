@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { StoreRow } from "@/lib/schema";
-import { buildGoogleMapUrl, safePhotoUrl, toStoreDto } from "./store";
+import { buildGoogleMapUrl, toStoreDto } from "./store";
 
 const row: StoreRow = {
   id: 1,
@@ -14,7 +14,7 @@ const row: StoreRow = {
   walkMinutes: 4,
   lat: 35.67,
   lng: 139.7,
-  photoUrl: "https://example.com/a.jpg",
+  imageKey: "stores/1.jpg",
   isRecommended: false,
   recommendReason: null,
   recommendOrder: null,
@@ -45,31 +45,39 @@ describe("buildGoogleMapUrl", () => {
   });
 });
 
-describe("safePhotoUrl", () => {
-  it("http(s) 以外は出さない", () => {
-    expect(safePhotoUrl("javascript:alert(1)")).toBeNull();
-    expect(safePhotoUrl("not a url")).toBeNull();
-    expect(safePhotoUrl(null)).toBeNull();
-    expect(safePhotoUrl("https://example.com/a.jpg")).toBe(
-      "https://example.com/a.jpg",
-    );
-  });
-});
-
 describe("toStoreDto", () => {
   it("ニックネームは返さない", () => {
-    expect(toStoreDto(row)).not.toHaveProperty("nickname");
+    expect(toStoreDto(row, null)).not.toHaveProperty("nickname");
   });
   it("知らないジャンルや価格帯は null にする", () => {
-    const dto = toStoreDto({ ...row, genre: "ラーメン", priceRange: "cheap" });
+    const dto = toStoreDto(
+      { ...row, genre: "ラーメン", priceRange: "cheap" },
+      null,
+    );
     expect(dto.genre).toBeNull();
     expect(dto.priceRange).toBeNull();
   });
   it("Place ID をそのまま返す（未登録は null）", () => {
-    expect(toStoreDto(row).placeId).toBeNull();
-    expect(toStoreDto({ ...row, placeId: "ChIJabc" }).placeId).toBe("ChIJabc");
+    expect(toStoreDto(row, null).placeId).toBeNull();
+    expect(toStoreDto({ ...row, placeId: "ChIJabc" }, null).placeId).toBe(
+      "ChIJabc",
+    );
+  });
+  it("写真の URL を、R2 のキーと環境ごとの先頭から作る", () => {
+    expect(toStoreDto(row, "/api/photos").photoUrl).toBe(
+      "/api/photos/stores/1.jpg",
+    );
+    expect(toStoreDto(row, "https://photos.example.com").photoUrl).toBe(
+      "https://photos.example.com/stores/1.jpg",
+    );
+  });
+  it("写真のキーがない、または先頭がないときは写真なし", () => {
+    expect(
+      toStoreDto({ ...row, imageKey: null }, "/api/photos").photoUrl,
+    ).toBeNull();
+    expect(toStoreDto(row, null).photoUrl).toBeNull();
   });
   it("登録日時をISO文字列にする", () => {
-    expect(toStoreDto(row).createdAt).toBe("2026-12-01T00:00:00.000Z");
+    expect(toStoreDto(row, null).createdAt).toBe("2026-12-01T00:00:00.000Z");
   });
 });

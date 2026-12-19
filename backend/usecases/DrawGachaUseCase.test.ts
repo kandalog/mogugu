@@ -16,7 +16,7 @@ const storeRow = (id: number, genre: string | null): StoreRow => ({
   walkMinutes: null,
   lat: null,
   lng: null,
-  photoUrl: null,
+  imageKey: null,
   isRecommended: false,
   recommendReason: null,
   recommendOrder: null,
@@ -48,7 +48,7 @@ const kitchenCars: KitchenCarRepositoryPort = {
 };
 
 describe("DrawGachaUseCase", () => {
-  const usecase = new DrawGachaUseCase(stores, kitchenCars);
+  const usecase = new DrawGachaUseCase(stores, kitchenCars, null);
 
   it("平日は今日のキッチンカーも候補に入る", async () => {
     const result = await usecase.execute({

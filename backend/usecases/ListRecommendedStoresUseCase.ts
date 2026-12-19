@@ -12,12 +12,16 @@ export class ListRecommendedStoresUseCase extends BaseUseCase<
   void,
   StoreDto[]
 > {
-  constructor(private readonly stores: StoreRepositoryPort) {
+  constructor(
+    private readonly stores: StoreRepositoryPort,
+    /** 写真の URL の先頭（環境ごと）。null なら写真を出さない */
+    private readonly imageBaseUrl: string | null,
+  ) {
     super();
   }
 
   async execute(): Promise<StoreDto[]> {
     const rows = await this.stores.findRecommended(RECOMMENDED_LIMIT);
-    return rows.map(toStoreDto);
+    return rows.map((row) => toStoreDto(row, this.imageBaseUrl));
   }
 }

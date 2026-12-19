@@ -1,0 +1,1 @@
+ALTER TABLE `stores` RENAME COLUMN "photo_url" TO "image_key";

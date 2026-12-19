@@ -6,6 +6,7 @@ import {
 } from "@/lib/constants";
 import type { StoreRow } from "@/lib/schema";
 import { isGoogleMapUrl } from "@/lib/validations/submission";
+import { buildImageUrl } from "./image";
 
 /** APIが返す店の情報。ニックネームは表示するか未決のため返さない */
 export type StoreDto = {
@@ -19,6 +20,7 @@ export type StoreDto = {
   walkMinutes: number | null;
   lat: number | null;
   lng: number | null;
+  /** 写真の URL（R2 のキーから組み立てたもの）。写真がなければ null */
   photoUrl: string | null;
   comment: string | null;
   /** おすすめ画面でだけ使う */
@@ -49,20 +51,11 @@ export function buildGoogleMapUrl(
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
-/** 画面に出してよい写真のURLか（http/https のみ） */
-export function safePhotoUrl(value: string | null): string | null {
-  if (!value) return null;
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" || url.protocol === "http:"
-      ? url.toString()
-      : null;
-  } catch {
-    return null;
-  }
-}
-
-export function toStoreDto(row: StoreRow): StoreDto {
+/** DB の行を API で返す形にする。写真の URL は imageBaseUrl（環境ごとの先頭）から組み立てる */
+export function toStoreDto(
+  row: StoreRow,
+  imageBaseUrl: string | null,
+): StoreDto {
   return {
     id: row.id,
     name: row.name,
@@ -73,7 +66,7 @@ export function toStoreDto(row: StoreRow): StoreDto {
     walkMinutes: row.walkMinutes,
     lat: row.lat,
     lng: row.lng,
-    photoUrl: safePhotoUrl(row.photoUrl),
+    photoUrl: buildImageUrl(row.imageKey, imageBaseUrl),
     comment: row.comment,
     recommendReason: row.recommendReason,
     createdAt: row.createdAt.toISOString(),
