@@ -238,7 +238,10 @@ function KitchenCarWeek({ week }: KitchenCarWeekProps) {
                     )}
                   >
                     {KITCHEN_CAR_SPOT_IDS.map((id) => (
-                      <span key={id} className="mb-0.5 block break-words last:mb-0">
+                      <span
+                        key={id}
+                        className="mb-0.5 block break-words last:mb-0"
+                      >
                         <strong className="font-black">{id}</strong>　
                         {d.entries[id]?.menu ?? "出店なし"}
                       </span>
