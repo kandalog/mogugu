@@ -7,7 +7,7 @@ const row: StoreRow = {
   name: "かどのカレー店",
   googleMapUrl: null,
   placeId: null,
-  genre: "カレー",
+  genre: "弁当",
   priceRange: "under_1000",
   comment: "辛い",
   nickname: "もぐ太",

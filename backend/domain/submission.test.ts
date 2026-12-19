@@ -26,12 +26,12 @@ describe("buildGoogleFormBody", () => {
   it("各項目を entry ID に対応させ、価格帯は表示用の文言で送る", () => {
     const body = buildGoogleFormBody(readGoogleFormConfig(env)!, {
       name: "店",
-      genre: "麺",
+      genre: "弁当",
       priceRange: "1000_2000",
       googleMapUrl: "",
     });
     expect(body.get("entry.1")).toBe("店");
-    expect(body.get("entry.3")).toBe("麺");
+    expect(body.get("entry.3")).toBe("弁当");
     expect(body.get("entry.4")).toBe("1,000〜2,000円");
     expect(body.get("entry.6")).toBe("");
   });

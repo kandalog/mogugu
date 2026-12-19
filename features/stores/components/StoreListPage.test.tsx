@@ -26,7 +26,7 @@ const store = (id: number, patch: Partial<StoreDto>): StoreDto => ({
   name: `店${id}`,
   googleMapUrl: `https://maps.app.goo.gl/${id}`,
   placeId: null,
-  genre: "カレー",
+  genre: "弁当",
   priceRange: "under_1000",
   walkMinutes: 4,
   lat: null,
@@ -50,8 +50,8 @@ describe("StoreListPage", () => {
         "/api/stores": {
           body: {
             stores: [
-              store(1, { lat: 35.67, lng: 139.7 }),
-              store(2, { name: "麺の店", genre: "麺" }),
+              store(1, { lat: 35.67, lng: 139.7, priceRange: "1000_2000" }),
+              store(2, { name: "ジャンルなしの店", genre: null }),
             ],
           },
         },
@@ -68,15 +68,15 @@ describe("StoreListPage", () => {
     ).toBe("/map?store=1");
     // 位置がない店には「マップで開く」を出さない
     expect(
-      screen.queryByRole("link", { name: /マップで開く.*麺の店/ }),
+      screen.queryByRole("link", { name: /マップで開く.*ジャンルなしの店/ }),
     ).toBeNull();
 
     const genres = screen.getByRole("group", { name: "ジャンル" });
-    await userEvent.click(within(genres).getByRole("button", { name: "麺" }));
+    await userEvent.click(within(genres).getByRole("button", { name: "弁当" }));
     expect(screen.getByText("1件のお店（新着順）")).toBeTruthy();
-    expect(screen.queryByText("店1")).toBeNull();
+    expect(screen.queryByText("ジャンルなしの店")).toBeNull();
 
-    await userEvent.click(within(genres).getByRole("button", { name: "中華" }));
+    await userEvent.click(screen.getByRole("button", { name: "〜1,000円" }));
     expect(screen.getByText("この条件のお店はまだありません")).toBeTruthy();
     expect(screen.getAllByRole("link", { name: "店を教える" })).toHaveLength(2);
   });

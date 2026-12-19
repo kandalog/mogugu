@@ -31,12 +31,12 @@ describe("postSubmission", () => {
   it("正しい入力なら送って 201 を返す", async () => {
     const g = gateway();
     const res = await postSubmission(
-      req({ name: " かどのカレー店 ", genre: "カレー" }),
+      req({ name: " かどのカレー店 ", genre: "弁当" }),
       g,
     );
     expect(res.status).toBe(201);
     expect(g.send).toHaveBeenCalledWith(
-      expect.objectContaining({ name: "かどのカレー店", genre: "カレー" }),
+      expect.objectContaining({ name: "かどのカレー店", genre: "弁当" }),
     );
   });
 

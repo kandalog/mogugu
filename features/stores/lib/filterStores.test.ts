@@ -9,7 +9,7 @@ const base: StoreDto = {
   name: "",
   googleMapUrl: "",
   placeId: null,
-  genre: "カレー",
+  genre: "弁当",
   priceRange: "under_1000",
   walkMinutes: 4,
   lat: null,
@@ -26,7 +26,7 @@ const s = (id: number, patch: Partial<StoreDto>): StoreDto => ({
 });
 const stores = [
   s(1, {}),
-  s(2, { genre: "麺", priceRange: "1000_2000", walkMinutes: 8 }),
+  s(2, { genre: null, priceRange: "1000_2000", walkMinutes: 8 }),
   s(3, { walkMinutes: null }),
 ];
 const ids = (list: StoreDto[]) => list.map((x) => x.id);
@@ -37,8 +37,8 @@ describe("filterStores", () => {
   });
   it("ジャンル", () => {
     expect(
-      ids(filterStores(stores, { ...DEFAULT_STORE_FILTER, genre: "麺" })),
-    ).toEqual([2]);
+      ids(filterStores(stores, { ...DEFAULT_STORE_FILTER, genre: "弁当" })),
+    ).toEqual([1, 3]);
   });
   it("〜1,000円", () => {
     expect(
@@ -54,7 +54,7 @@ describe("filterStores", () => {
 
 describe("formatStoreMeta", () => {
   it("ジャンル・価格帯・徒歩をつなげる", () => {
-    expect(formatStoreMeta(base)).toBe("カレー・〜1,000円・徒歩4分");
+    expect(formatStoreMeta(base)).toBe("弁当・〜1,000円・徒歩4分");
   });
   it("わからない項目は省く", () => {
     expect(

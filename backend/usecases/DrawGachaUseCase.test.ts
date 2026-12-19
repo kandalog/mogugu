@@ -4,7 +4,7 @@ import type { StoreRepositoryPort } from "@/backend/domain/store";
 import type { StoreRow } from "@/lib/schema";
 import { DrawGachaUseCase } from "./DrawGachaUseCase";
 
-const storeRow = (id: number, genre: string): StoreRow => ({
+const storeRow = (id: number, genre: string | null): StoreRow => ({
   id,
   name: `店${id}`,
   googleMapUrl: null,
@@ -24,7 +24,7 @@ const storeRow = (id: number, genre: string): StoreRow => ({
 });
 
 const stores: StoreRepositoryPort = {
-  findAll: async () => [storeRow(1, "カレー"), storeRow(2, "麺")],
+  findAll: async () => [storeRow(1, null), storeRow(2, "弁当")],
   findRecommended: async () => [],
 };
 
@@ -72,7 +72,7 @@ describe("DrawGachaUseCase", () => {
 
   it("ジャンルで絞った店から選ぶ", async () => {
     const result = await usecase.execute({
-      genres: ["麺"],
+      genres: ["弁当"],
       excludeId: null,
       now: new Date("2026-12-19T12:00:00+09:00"),
       random: () => 0,

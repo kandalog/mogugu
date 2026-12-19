@@ -50,7 +50,7 @@ const store = (id: number, patch: Partial<StoreDto> = {}): StoreDto => ({
   name: `店${id}`,
   googleMapUrl: `https://maps.app.goo.gl/${id}`,
   placeId: null,
-  genre: "カレー",
+  genre: "弁当",
   priceRange: "under_1000",
   walkMinutes: 4,
   lat: 35.67 + id / 1000,
@@ -76,7 +76,7 @@ async function renderMapPage(query: string) {
     "fetch",
     mockFetch({
       "/api/stores": {
-        body: { stores: [store(1), store(2, { genre: "麺" })] },
+        body: { stores: [store(1), store(2, { genre: null })] },
       },
       "/api/kitchen-cars": { body: { spots: [], days: [], todayIndex: null } },
     }),
@@ -115,12 +115,13 @@ describe("MapPage", () => {
 
   it("ピンを選ぶと URL に反映し、ジャンルで見えなくなったら選ぶのをやめる", async () => {
     const { replaceState } = await renderMapPage("");
-    await userEvent.click(await screen.findByRole("button", { name: "店1" }));
-    expect(screen.getByRole("article", { name: "店1" })).toBeTruthy();
-    expect(replaceState).toHaveBeenLastCalledWith(null, "", "/?store=1");
+    await userEvent.click(await screen.findByRole("button", { name: "店2" }));
+    expect(screen.getByRole("article", { name: "店2" })).toBeTruthy();
+    expect(replaceState).toHaveBeenLastCalledWith(null, "", "/?store=2");
 
+    // 店2 はジャンルなしなので、「弁当」にすると見えなくなる
     const genres = screen.getByRole("group", { name: "ジャンル" });
-    await userEvent.click(within(genres).getByRole("button", { name: "麺" }));
+    await userEvent.click(within(genres).getByRole("button", { name: "弁当" }));
     expect(screen.queryByRole("article")).toBeNull();
     expect(replaceState).toHaveBeenLastCalledWith(null, "", "/");
   });
@@ -141,17 +142,17 @@ describe("MapPage", () => {
 
   it("ピンを押して URL が変わる前にジャンルを変えても、選んだジャンルのままになる", async () => {
     const { replaceState } = await renderMapPage("");
-    const pin = await screen.findByRole("button", { name: "店1" });
+    const pin = await screen.findByRole("button", { name: "店2" });
     const genres = screen.getByRole("group", { name: "ジャンル" });
     // ピンを押した URL が画面に届く前に、ジャンルを押す
     url.hold = true;
     await userEvent.click(pin);
-    await userEvent.click(within(genres).getByRole("button", { name: "麺" }));
+    await userEvent.click(within(genres).getByRole("button", { name: "弁当" }));
     url.hold = false;
     act(() => url.notify());
     expect(
       within(genres)
-        .getByRole("button", { name: "麺" })
+        .getByRole("button", { name: "弁当" })
         .getAttribute("aria-pressed"),
     ).toBe("true");
     expect(screen.queryByRole("article")).toBeNull();
@@ -161,12 +162,10 @@ describe("MapPage", () => {
   it("見えないジャンルのお店を URL で指定されたら、ジャンルを「すべて」に戻して選ぶ", async () => {
     await renderMapPage("");
     const genres = await screen.findByRole("group", { name: "ジャンル" });
-    await userEvent.click(
-      within(genres).getByRole("button", { name: "カレー" }),
-    );
+    await userEvent.click(within(genres).getByRole("button", { name: "弁当" }));
     expect(screen.queryByRole("button", { name: "店2" })).toBeNull();
 
-    // ほかの画面から ?store=2（麺）で来たときと同じ
+    // ほかの画面から ?store=2（ジャンルなし）で来たときと同じ
     window.history.replaceState(null, "", "/map?store=2");
     expect(await screen.findByRole("article", { name: "店2" })).toBeTruthy();
     expect(

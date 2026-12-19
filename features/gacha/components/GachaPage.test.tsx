@@ -27,7 +27,7 @@ const storeResult = {
     id: 1,
     name: "かどのカレー店",
     googleMapUrl: "https://maps.app.goo.gl/1",
-    genre: "カレー",
+    genre: "弁当",
     priceRange: "under_1000",
     walkMinutes: 4,
     lat: null,
@@ -55,14 +55,14 @@ describe("GachaPage", () => {
     vi.stubGlobal("fetch", fetchMock);
     renderWithProviders(<GachaPage />);
 
-    await userEvent.click(screen.getByRole("button", { name: "カレー" }));
+    await userEvent.click(screen.getByRole("button", { name: "弁当" }));
     await userEvent.click(screen.getByRole("button", { name: "もぐぐる" }));
 
     expect(await screen.findByText("かどのカレー店")).toBeTruthy();
-    expect(screen.getByText("カレー・〜1,000円・徒歩4分")).toBeTruthy();
+    expect(screen.getByText("弁当・〜1,000円・徒歩4分")).toBeTruthy();
     expect(screen.queryByRole("img")).toBeNull();
     expect(String(fetchMock.mock.calls[0][0])).toContain(
-      `genres=${encodeURIComponent("カレー")}`,
+      `genres=${encodeURIComponent("弁当")}`,
     );
 
     await userEvent.click(
@@ -100,7 +100,7 @@ describe("GachaPage", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "もぐぐる" }));
     await screen.findByText("かどのカレー店");
-    await userEvent.click(screen.getByRole("button", { name: "麺" }));
+    await userEvent.click(screen.getByRole("button", { name: "弁当" }));
     expect(screen.queryByText("かどのカレー店")).toBeNull();
     expect(
       screen.getByText("ボタンを押すと、今日の一軒が決まります"),

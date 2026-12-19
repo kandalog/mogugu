@@ -48,13 +48,13 @@ describe("SubmitPage", () => {
     renderWithProviders(<SubmitPage />);
 
     await userEvent.type(screen.getByLabelText(/店名/), "かどのカレー店");
-    await userEvent.click(screen.getByRole("button", { name: "麺" }));
+    await userEvent.click(screen.getByRole("button", { name: "弁当" }));
     await userEvent.click(screen.getByRole("button", { name: "送る" }));
 
     expect(await screen.findByText("ありがとう！")).toBeTruthy();
     expect(screen.getByText(/「かどのカレー店」を受け取りました/)).toBeTruthy();
     const body = JSON.parse(fetchMock.mock.calls[0][1]!.body as string);
-    expect(body).toMatchObject({ name: "かどのカレー店", genre: "麺" });
+    expect(body).toMatchObject({ name: "かどのカレー店", genre: "弁当" });
 
     await waitFor(() =>
       expect(document.activeElement?.textContent).toBe("ありがとう！"),

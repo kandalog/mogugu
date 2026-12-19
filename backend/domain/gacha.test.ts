@@ -30,8 +30,8 @@ const car = kitchenCarCandidate("A", {
   photoUrl: null,
 });
 const all = [
-  storeCandidate(store(1, "カレー")),
-  storeCandidate(store(2, "麺")),
+  storeCandidate(store(1, "弁当")),
+  storeCandidate(store(2, "弁当")),
   storeCandidate(store(3, null)),
   car,
 ];
@@ -40,11 +40,16 @@ describe("filterCandidates", () => {
   it("ジャンルを選ばなければ全部が対象", () => {
     expect(filterCandidates(all, [])).toHaveLength(4);
   });
-  it("選んだジャンルの店だけにする（複数選べる）", () => {
-    expect(filterCandidates(all, ["カレー", "麺"]).map((c) => c.id)).toEqual([
+  it("選んだジャンルの店だけにする（ジャンルなしの店は入らない）", () => {
+    expect(filterCandidates(all, ["弁当"]).map((c) => c.id)).toEqual([
       "store-1",
       "store-2",
     ]);
+  });
+  it("複数のジャンルを選べる", () => {
+    expect(
+      filterCandidates(all, ["弁当", "キッチンカー"]).map((c) => c.id),
+    ).toEqual(["store-1", "store-2", "kitchen-car-A"]);
   });
   it("キッチンカーを選ぶと今日のキッチンカーが入る", () => {
     expect(filterCandidates(all, ["キッチンカー"]).map((c) => c.id)).toEqual([
