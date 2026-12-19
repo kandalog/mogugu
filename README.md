@@ -47,7 +47,8 @@ npm run db:setup:local        # ローカルの D1 にテーブルを作り、�
 npm run dev                   # http://localhost:3000
 ```
 
-- `next dev` の中で Cloudflare のローカル環境（wrangler / miniflare）が立ち上がり、D1 はローカルの SQLite を使います。
+- `next dev` の中で Cloudflare のローカル環境（wrangler / miniflare）が立ち上がり、D1 はローカルの SQLite、R2 はローカルのファイルを使います（どちらも `.wrangler/state/` の中）。
+- サンプルデータを入れるときに、お店の写真を元の URL から取ってきて、ローカルの R2 に入れます。取ってこられなかった写真は、写真なしで入ります。
 - サンプルデータの店名・キッチンカーは画面確認用の架空のものです。キッチンカーは「今週と来週」の日付で入ります。
 
 ## よく使うコマンド
@@ -65,3 +66,6 @@ npm run dev                   # http://localhost:3000
 - **Googleフォーム**：`GOOGLE_FORM_ACTION_URL` と各 `GOOGLE_FORM_ENTRY_*` を入れると、「店を教える」の投稿が Googleフォームに送られます。未設定のとき、開発中はサーバーのログに出すだけ、本番では受け付けを止めます。
 - **キッチンカーの出店**：場所（A・B）と曜日ごとの出店、休みの日は、DB ではなく `backend/repository/kitchenCarData.ts` で持ちます。今の曜日ごとの出店は仮のデータです。
 - **本番の D1**：`wrangler.jsonc` の `database_id` は仮の値です。
+- **写真（R2）**：DB にはお店の写真の R2 のキー（`stores.image_key`）を持ち、画面に渡す URL は環境ごとに組み立てます。
+  - ローカル：`/api/photos/<キー>` が、ローカルの R2（バケット `mogugu-photos`）から読んで返します。この API は本番では動きません。
+  - 本番：R2 のバケット `mogugu-photos` を作ってカスタムドメインで公開し、その URL を `IMAGE_BASE_URL` に入れます（`wrangler.jsonc` の `vars` か `.env.production`）。未設定のときは写真を出しません。

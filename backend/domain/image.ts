@@ -68,3 +68,33 @@ export function safeImageUrl(value: string | null): string | null {
     return null;
   }
 }
+
+/** 写真の API がそのままの種類で返してよい画像（SVG はスクリプトを含められるので入れない） */
+export const SERVABLE_IMAGE_TYPES = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/gif",
+  "image/avif",
+] as const;
+
+/** 写真の API が返す Content-Type。決まった画像以外は、ブラウザに開かせない種類にする */
+export function servableContentType(contentType: string | null): string {
+  const type = contentType?.split(";")[0].trim().toLowerCase() ?? "";
+  return (SERVABLE_IMAGE_TYPES as readonly string[]).includes(type)
+    ? type
+    : "application/octet-stream";
+}
+
+/** 保存先から読んだ写真 */
+export type StoredImage = {
+  body: ReadableStream;
+  contentType: string | null;
+  etag: string;
+};
+
+/** 写真の保存先（R2）。読むだけ */
+export interface ImageStoragePort {
+  /** キーの写真を返す。なければ null */
+  get(key: string): Promise<StoredImage | null>;
+}

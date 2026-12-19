@@ -5,6 +5,7 @@ import {
   LOCAL_IMAGE_BASE_URL,
   readImageBaseUrl,
   safeImageUrl,
+  servableContentType,
 } from "./image";
 
 describe("isSafeImageKey", () => {
@@ -75,6 +76,18 @@ describe("buildImageUrl", () => {
     expect(buildImageUrl(null, "/api/photos")).toBeNull();
     expect(buildImageUrl("../x.jpg", "/api/photos")).toBeNull();
     expect(buildImageUrl("stores/1.jpg", null)).toBeNull();
+  });
+});
+
+describe("servableContentType", () => {
+  it("決まった画像だけ、そのままの種類で返す", () => {
+    expect(servableContentType("image/jpeg")).toBe("image/jpeg");
+    expect(servableContentType("IMAGE/PNG; charset=binary")).toBe("image/png");
+    expect(servableContentType("image/svg+xml")).toBe(
+      "application/octet-stream",
+    );
+    expect(servableContentType("text/html")).toBe("application/octet-stream");
+    expect(servableContentType(null)).toBe("application/octet-stream");
   });
 });
 
