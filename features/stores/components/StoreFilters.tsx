@@ -1,7 +1,7 @@
 "use client";
 
 import { useAtom } from "jotai";
-import { GenreIcon } from "@/components/GenreIcon";
+import { GenreChoice } from "@/components/GenreChoice";
 import { GENRES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { storeFilterAtom } from "../atoms";
@@ -25,37 +25,14 @@ export function StoreFilters() {
         aria-label="ジャンル"
         className="no-scrollbar flex gap-3 overflow-x-auto px-5 pt-0.5"
       >
-        {GENRE_OPTIONS.map((g) => {
-          const on = filter.genre === g;
-          return (
-            <button
-              key={g}
-              type="button"
-              aria-pressed={on}
-              onClick={() => update({ genre: g })}
-              className="flex min-w-14 flex-none flex-col items-center gap-1.5 border-0 bg-transparent p-0 text-ink"
-            >
-              <span
-                className={cn(
-                  "flex size-[52px] items-center justify-center rounded-full",
-                  on
-                    ? "bite bg-accent"
-                    : "bg-white shadow-[inset_0_0_0_1px_var(--color-line)]",
-                )}
-              >
-                <GenreIcon genre={g} />
-              </span>
-              <span
-                className={cn(
-                  "text-xs leading-tight font-bold whitespace-nowrap",
-                  on ? "text-ink" : "text-sub",
-                )}
-              >
-                {g}
-              </span>
-            </button>
-          );
-        })}
+        {GENRE_OPTIONS.map((g) => (
+          <GenreChoice
+            key={g}
+            genre={g}
+            on={filter.genre === g}
+            onClick={() => update({ genre: g })}
+          />
+        ))}
       </div>
       <div
         role="group"

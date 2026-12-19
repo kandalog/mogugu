@@ -13,3 +13,9 @@ export type GenreIconProps = {
   genre: string;
   size?: number;
 };
+
+export type GenreChoiceProps = {
+  genre: string;
+  on: boolean;
+  onClick: () => void;
+};
