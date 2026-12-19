@@ -29,6 +29,7 @@
   --color-pin: #d43a1e;
   --color-error: #b3261e;
   --color-error-bg: #fdecea;
+  --color-error-line: #f1b5af;
 
   /* TODO: 画面を新しいデザインに直し終えたら消す（古い名前） */
   --color-yellow: #ffe4d6;
