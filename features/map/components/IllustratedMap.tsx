@@ -52,10 +52,10 @@ export function IllustratedMap({ points, selectedId, onSelect }: MapViewProps) {
         style={{ left: `${office.x}%`, top: `${office.y}%` }}
       />
       <div
-        className="pointer-events-none absolute z-10 -translate-x-1/2 translate-y-[8px] rounded-full bg-ink px-2 py-1 text-[11px] leading-[1.3] font-bold text-paper"
+        className="pointer-events-none absolute z-10 -translate-x-1/2 translate-y-[8px] rounded-full bg-ink px-2 py-1 text-[11px] leading-[1.3] font-bold whitespace-nowrap text-paper select-none"
         style={{ left: `${office.x}%`, top: `${office.y}%` }}
       >
-        オフィス
+        THE NORTH FACE
       </div>
       {ordered.map((point) => {
         const pos = project(point);
