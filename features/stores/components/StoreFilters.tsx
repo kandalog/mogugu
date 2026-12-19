@@ -52,11 +52,6 @@ export function StoreFilters() {
           on={filter.cheap}
           onClick={() => update({ cheap: !filter.cheap })}
         />
-        <ConditionChip
-          label="徒歩5分以内"
-          on={filter.near}
-          onClick={() => update({ near: !filter.near })}
-        />
       </div>
     </section>
   );

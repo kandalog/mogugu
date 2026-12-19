@@ -28,9 +28,6 @@ export type GachaGenre = (typeof GACHA_GENRES)[number];
 export const KITCHEN_CAR_SPOT_IDS = ["A", "B"] as const;
 export type KitchenCarSpotId = (typeof KITCHEN_CAR_SPOT_IDS)[number];
 
-/** 「徒歩5分以内」の絞り込みに使う分数 */
-export const NEAR_WALK_MINUTES = 5;
-
 /** 原宿オフィス（原宿ソフィアビル、神宮前6-10-11）の位置。地図の中心とオフィスの名札に使う */
 export const OFFICE_LOCATION = { lat: 35.667499, lng: 139.705015 } as const;
 

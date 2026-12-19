@@ -12,8 +12,6 @@ export type StoreFilter = {
   genre: Genre | "すべて";
   /** 〜1,000円 */
   cheap: boolean;
-  /** 徒歩5分以内 */
-  near: boolean;
 };
 
 export type StoreCardProps = {

@@ -45,11 +45,6 @@ describe("filterStores", () => {
       ids(filterStores(stores, { ...DEFAULT_STORE_FILTER, cheap: true })),
     ).toEqual([1, 3]);
   });
-  it("徒歩5分以内（分数が不明な店は除く）", () => {
-    expect(
-      ids(filterStores(stores, { ...DEFAULT_STORE_FILTER, near: true })),
-    ).toEqual([1]);
-  });
 });
 
 describe("formatStoreMeta", () => {
