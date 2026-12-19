@@ -225,7 +225,7 @@ function KitchenCarWeek({ week }: KitchenCarWeekProps) {
                   <th
                     scope="row"
                     className={cn(
-                      "w-8 py-2.5 pl-3.5 text-center align-middle text-lg font-black",
+                      "w-[46px] py-2.5 pl-3.5 text-center align-middle text-lg font-black",
                       i > 0 && "border-t border-line",
                     )}
                   >
@@ -238,7 +238,7 @@ function KitchenCarWeek({ week }: KitchenCarWeekProps) {
                     )}
                   >
                     {KITCHEN_CAR_SPOT_IDS.map((id) => (
-                      <span key={id} className="block break-words">
+                      <span key={id} className="mb-0.5 block break-words last:mb-0">
                         <strong className="font-black">{id}</strong>　
                         {d.entries[id]?.menu ?? "出店なし"}
                       </span>

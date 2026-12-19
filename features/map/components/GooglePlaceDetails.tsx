@@ -41,7 +41,7 @@ export function GooglePlaceDetails({
   return (
     <section
       aria-label="Googleのお店の情報"
-      className="absolute right-3 bottom-3 left-3 z-30 flex max-h-[55%] flex-col rounded-[20px] bg-white shadow-card"
+      className="absolute right-3 bottom-3 left-3 z-10 flex max-h-[55%] flex-col rounded-[20px] bg-white shadow-card"
     >
       <div className="flex flex-none justify-end px-1 pt-1">
         <button
