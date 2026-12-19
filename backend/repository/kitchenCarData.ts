@@ -6,7 +6,7 @@ import type {
 
 /** キッチンカーが来る場所。めったに変わらないのでコードで持つ */
 export const KITCHEN_CAR_SPOTS: KitchenCarSpot[] = [
-  { id: "A", name: "オフィス前の広場", lat: 35.667211, lng: 139.704549 },
+  { id: "A", name: "THE NORTH FACE前の広場", lat: 35.667211, lng: 139.704549 },
   {
     id: "B",
     name: "明治通り沿いの駐車スペース",

@@ -18,7 +18,7 @@ export function RecommendPage() {
       <PageHeader
         title={
           <>
-            原宿オフィスへ
+            原宿へ
             <br />
             ようこそ
           </>

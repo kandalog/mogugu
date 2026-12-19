@@ -15,7 +15,7 @@ const zenKaku = Zen_Kaku_Gothic_New({
 
 export const metadata: Metadata = {
   title: { default: APP_NAME, template: `%s｜${APP_NAME}` },
-  description: "原宿オフィスまわりの、みんなのごはん帳",
+  description: "みんなのごはん帳",
   robots: { index: false, follow: false, nocache: true },
 };
 

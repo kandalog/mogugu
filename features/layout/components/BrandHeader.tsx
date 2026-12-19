@@ -34,9 +34,7 @@ export function BrandHeader({ variant = "list" }: BrandHeaderProps) {
           店を教える
         </Link>
       </div>
-      <p className="m-0 text-[13px] text-sub">
-        原宿オフィスまわりの、みんなのごはん帳
-      </p>
+      <p className="m-0 text-[13px] text-sub">みんなのごはん帳</p>
     </header>
   );
 }
