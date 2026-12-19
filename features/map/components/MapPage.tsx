@@ -3,11 +3,12 @@
 import { memo, useCallback, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Character } from "@/components/Character";
+import { GenreChoice } from "@/components/GenreChoice";
+import { BrandHeader } from "@/features/layout/components/BrandHeader";
 import { useKitchenCarWeek } from "@/features/kitchen-cars/hooks/useKitchenCarWeek";
 import { useStores } from "@/features/stores/hooks/useStores";
 import { LoadError } from "@/features/status/components/LoadError";
 import { GENRES } from "@/lib/constants";
-import { cn } from "@/lib/utils";
 import {
   pointFromQuery,
   pointQuery,
@@ -56,18 +57,17 @@ export function MapPage() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <header className="flex flex-none items-center gap-2 border-b-2 border-ink bg-yellow px-5 py-3.5">
-        <Character size={36} />
-        <h1 className="m-0 text-[22px] leading-tight font-black">
-          もぐぐ【原宿】
-        </h1>
-      </header>
+      <BrandHeader variant="map" />
       {stores.isLoading ? (
         <main
           aria-busy="true"
           className="flex flex-1 items-center justify-center p-5"
         >
-          <p role="status" className="m-0 text-base font-black">
+          <p
+            role="status"
+            className="m-0 flex items-center gap-2.5 text-base font-black"
+          >
+            <Character size={36} />
             もぐもぐ読み込み中…
           </p>
         </main>
@@ -182,25 +182,16 @@ const MapContent = memo(function MapContent({
       <div
         role="group"
         aria-label="ジャンル"
-        className="no-scrollbar flex flex-none gap-2 overflow-x-auto border-b-2 border-ink bg-white px-5 py-3"
+        className="no-scrollbar flex flex-none gap-3 overflow-x-auto bg-[linear-gradient(180deg,#FFFFFF_0%,var(--color-paper)_100%)] px-5 py-3"
       >
-        {GENRE_OPTIONS.map((g) => {
-          const on = genre === g;
-          return (
-            <button
-              key={g}
-              type="button"
-              aria-pressed={on}
-              onClick={() => pickGenre(g)}
-              className={cn(
-                "min-h-11 flex-none rounded-full border-2 border-ink px-4 text-sm font-bold text-ink",
-                on ? "bg-yellow" : "bg-white",
-              )}
-            >
-              {g}
-            </button>
-          );
-        })}
+        {GENRE_OPTIONS.map((g) => (
+          <GenreChoice
+            key={g}
+            genre={g}
+            on={genre === g}
+            onClick={() => pickGenre(g)}
+          />
+        ))}
       </div>
       <main className="relative min-h-[300px] flex-1 overflow-hidden">
         {GOOGLE_MAPS_API_KEY ? (
@@ -215,13 +206,13 @@ const MapContent = memo(function MapContent({
         {spotsUnavailable && (
           <div
             role="status"
-            className="absolute top-2 left-2 z-20 flex max-w-[62%] items-center gap-2 rounded-xl border-2 border-ink bg-white py-1 pr-1 pl-2.5 text-[11px] leading-[1.4] font-bold"
+            className="absolute top-2 left-2 z-20 flex max-w-[62%] items-center gap-2 rounded-xl border border-line bg-white py-1 pr-1 pl-2.5 text-[11px] leading-[1.4] font-bold shadow-button"
           >
             <span>キッチンカーの場所を読み込めませんでした</span>
             <button
               type="button"
               onClick={onRetrySpots}
-              className="min-h-11 flex-none rounded-lg border-2 border-ink bg-yellow px-2 text-xs font-bold text-ink"
+              className="min-h-11 flex-none rounded-lg bg-accent px-2 text-xs font-bold text-ink"
             >
               再読み込み
             </button>

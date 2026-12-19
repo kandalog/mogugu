@@ -15,6 +15,7 @@ export function StorePhoto({
   const [failed, setFailed] = useState(false);
   const box =
     variant === "wide" ? "h-[132px] w-full" : "h-[84px] w-[84px] flex-none";
+  const radius = variant === "wide" ? "rounded-2xl" : "rounded-xl";
 
   if (!src || failed) {
     return (
@@ -22,7 +23,9 @@ export function StorePhoto({
         role="img"
         aria-label="写真はまだありません"
         className={cn(
-          "box-border flex flex-col items-center justify-center gap-1.5 rounded-2xl bg-muted",
+          "box-border flex flex-col items-center justify-center gap-1.5 bg-muted",
+          variant === "square" && "border border-line",
+          radius,
           box,
           className,
         )}
@@ -45,11 +48,7 @@ export function StorePhoto({
       alt={alt}
       loading="lazy"
       onError={() => setFailed(true)}
-      className={cn(
-        "box-border block rounded-2xl object-cover",
-        box,
-        className,
-      )}
+      className={cn("box-border block object-cover", radius, box, className)}
     />
   );
 }

@@ -15,7 +15,7 @@ export function MapPin({ point, selected, side }: MapPinProps) {
           <span
             className={cn(
               "flex size-7 items-center justify-center rounded-full border-2 border-ink",
-              selected ? "bg-pin" : "bg-yellow",
+              selected ? "bg-pin" : "bg-accent",
             )}
           >
             <span
@@ -39,7 +39,7 @@ export function MapPin({ point, selected, side }: MapPinProps) {
       </span>
       <span
         className={cn(
-          "-mx-1 rounded-full border-2 border-ink px-[9px] py-[3px] text-xs leading-[1.4] font-bold whitespace-nowrap",
+          "-mx-1 rounded-full border border-line px-[9px] py-[3px] text-xs leading-[1.4] font-bold whitespace-nowrap",
           selected ? "bg-ink text-paper" : "bg-white text-ink",
         )}
       >

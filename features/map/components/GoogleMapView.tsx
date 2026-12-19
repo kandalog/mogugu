@@ -113,7 +113,7 @@ export function GoogleMapView({
             clickable={false}
             zIndex={1}
           >
-            <span className="rounded-full bg-ink px-2 py-1 text-[11px] leading-[1.3] font-bold whitespace-nowrap text-paper select-none">
+            <span className="rounded-full bg-ink px-2 py-1 text-[11px] leading-[1.3] font-bold whitespace-nowrap text-white select-none">
               THE NORTH FACE
             </span>
           </AdvancedMarker>

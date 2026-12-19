@@ -10,7 +10,7 @@ export function MapDetailCard({ point }: MapDetailCardProps) {
     <article
       aria-live="polite"
       aria-label={detailLabel(point)}
-      className="absolute right-3 bottom-3 left-3 flex flex-col gap-1 rounded-2xl border-2 border-ink bg-white px-3.5 pt-3 pb-1 shadow-pop"
+      className="absolute right-3 bottom-3 left-3 flex flex-col gap-1 rounded-[20px] bg-white px-3.5 pt-3 pb-1 shadow-card"
     >
       <MapDetailBody point={point} withTitle />
     </article>
@@ -67,21 +67,21 @@ export function MapDetailBody({
           {withTitle && <MapDetailTitle point={point} />}
           {point.kind === "store" ? (
             <>
-              <p className="m-0 text-xs leading-normal font-bold text-sub">
+              <p className="m-0 text-xs leading-normal text-sub">
                 {formatStoreMeta(point.store)}
               </p>
               {point.store.comment && (
-                <p className="m-0 text-[13px] leading-relaxed break-words">
+                <p className="m-0 text-[13px] leading-[1.6] break-words">
                   {point.store.comment}
                 </p>
               )}
             </>
           ) : (
             <>
-              <p className="m-0 text-xs leading-normal font-bold text-sub">
+              <p className="m-0 text-xs leading-normal text-sub">
                 キッチンカー・スポット{point.spot.id}・{point.spot.name}
               </p>
-              <p className="m-0 text-[13px] leading-relaxed">
+              <p className="m-0 text-[13px] leading-[1.6]">
                 {point.entry
                   ? point.entry.carName
                   : "今日はこの場所に出店がありません"}
