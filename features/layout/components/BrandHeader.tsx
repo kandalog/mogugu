@@ -20,10 +20,10 @@ export function BrandHeader({ variant = "list" }: BrandHeaderProps) {
       )}
     >
       <div className="flex items-center justify-between gap-3">
-        <h1 className="m-0 flex min-w-0 items-center gap-2 text-[clamp(22px,7.6vw,30px)] leading-none font-black tracking-[0.02em] whitespace-nowrap">
-          <Character size={42} className="size-[clamp(32px,10.7vw,42px)]" />
+        <h1 className="m-0 flex min-w-0 items-center gap-2 text-[clamp(20px,7.6vw,30px)] leading-none font-black tracking-[0.02em] whitespace-nowrap">
+          <Character size={42} className="size-[clamp(28px,10.7vw,42px)]" />
           もぐぐ
-          <span className="rounded-full bg-peach px-2 py-1.5 text-[clamp(11px,3.6vw,14px)] font-bold tracking-normal whitespace-nowrap">
+          <span className="rounded-full bg-peach px-2 py-1.5 text-[clamp(10px,3.6vw,14px)] font-bold tracking-normal whitespace-nowrap">
             【原宿】
           </span>
         </h1>

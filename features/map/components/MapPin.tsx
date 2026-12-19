@@ -30,7 +30,6 @@ export function MapPin({ point, selected, side }: MapPinProps) {
             className={cn(
               "flex size-[30px] items-center justify-center rounded-lg border-2 border-ink text-sm leading-none font-black",
               point.spot.id === "A" ? "bg-mint" : "bg-pink",
-              selected && "outline-2 outline-offset-1 outline-ink",
             )}
           >
             {point.spot.id}
