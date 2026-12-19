@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Character } from "@/components/Character";
+import { GenreIcon } from "@/components/GenreIcon";
 import { PageHeader } from "@/features/layout/components/PageHeader";
 import { LoadError } from "@/features/status/components/LoadError";
 import { KITCHEN_CAR_SPOT_IDS, type KitchenCarSpotId } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { useKitchenCarWeek } from "../hooks/useKitchenCarWeek";
 import { formatDayName, initialDayIndex } from "../lib/format";
-import { SPOT_TONE } from "../lib/spotTone";
+import { SPOT_DOT, SPOT_TONE } from "../lib/spotTone";
 import type { KitchenCarWeekProps, SelectedSpot } from "../types";
 import { KitchenCarSheet } from "./KitchenCarSheet";
 
@@ -26,7 +28,11 @@ export function KitchenCarPage() {
           aria-busy="true"
           className="flex flex-1 items-center justify-center p-5"
         >
-          <p role="status" className="m-0 text-base font-black">
+          <p
+            role="status"
+            className="m-0 flex items-center gap-2.5 text-base font-black"
+          >
+            <Character size={36} />
             もぐもぐ読み込み中…
           </p>
         </main>
@@ -67,7 +73,11 @@ function KitchenCarWeek({ week }: KitchenCarWeekProps) {
   return (
     <>
       <main className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 pt-4 pb-5">
-        <div role="group" aria-label="曜日" className="flex gap-1.5">
+        <div
+          role="group"
+          aria-label="曜日"
+          className="flex gap-0.5 rounded-card bg-white px-1.5 py-2 shadow-card"
+        >
           {week.days.map((d, i) => {
             const on = i === dayIndex;
             return (
@@ -80,16 +90,29 @@ function KitchenCarWeek({ week }: KitchenCarWeekProps) {
                   setDayIndex(i);
                   setOpenSpot(null);
                 }}
-                className={cn(
-                  "flex min-h-14 flex-1 flex-col items-center justify-center gap-px rounded-[14px] border-2 border-ink",
-                  on ? "bg-ink text-paper" : "bg-white text-ink",
-                )}
+                className="flex flex-1 flex-col items-center gap-[5px] border-0 bg-transparent p-0 text-ink"
               >
-                <span className="text-lg leading-[1.1] font-black">
+                <span className="min-h-3 text-[10px] leading-tight font-bold text-today">
+                  {d.isToday ? "今日" : ""}
+                </span>
+                <span
+                  className={cn(
+                    "flex size-[46px] items-center justify-center rounded-full text-lg leading-none font-black",
+                    on ? "bg-accent" : "bg-paper",
+                  )}
+                >
                   {d.weekday}
                 </span>
-                <span className="min-h-[13px] text-[11px] leading-[1.2] font-bold">
-                  {d.isToday ? "今日" : ""}
+                <span aria-hidden="true" className="flex gap-1">
+                  {KITCHEN_CAR_SPOT_IDS.map((id) => (
+                    <span
+                      key={id}
+                      className={cn(
+                        "size-1.5 rounded-full",
+                        d.entries[id] ? SPOT_DOT[id] : "bg-off",
+                      )}
+                    />
+                  ))}
                 </span>
               </button>
             );
@@ -103,56 +126,86 @@ function KitchenCarWeek({ week }: KitchenCarWeekProps) {
         {week.spots.map((spot) => {
           const entry = day.entries[spot.id];
           return (
-            <button
+            <div
               key={spot.id}
-              type="button"
-              disabled={!entry}
-              ref={(el) => {
-                spotButtons.current[spot.id] = el;
-              }}
-              onClick={() => {
-                lastOpened.current = spot.id;
-                setOpenSpot(spot.id);
-              }}
-              aria-haspopup="dialog"
-              className="flex w-full items-center gap-3 rounded-2xl border-2 border-ink bg-white p-3.5 text-left text-ink shadow-pop disabled:shadow-none"
+              className="drop-shadow-[0_6px_14px_rgba(22,24,29,0.10)]"
             >
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "flex size-[52px] flex-none items-center justify-center rounded-[14px] border-2 border-ink text-2xl font-black",
-                  SPOT_TONE[spot.id],
-                )}
+              <button
+                type="button"
+                disabled={!entry}
+                ref={(el) => {
+                  spotButtons.current[spot.id] = el;
+                }}
+                onClick={() => {
+                  lastOpened.current = spot.id;
+                  setOpenSpot(spot.id);
+                }}
+                aria-haspopup="dialog"
+                className="flex min-h-[104px] w-full items-stretch overflow-hidden rounded-[20px] border-0 bg-white p-0 text-left text-ink"
               >
-                {spot.id}
-              </span>
-              <span className="flex min-w-0 flex-1 flex-col gap-1">
-                <span className="text-xs font-bold text-sub">
-                  スポット{spot.id}・{spot.name}
+                <span className="relative w-[88px] flex-none overflow-hidden border-r-2 border-dashed border-ink/28 bg-muted">
+                  {entry?.photoUrl && (
+                    // 管理者が足す任意のURLを表示するため、next/image ではなく img を使う
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={entry.photoUrl}
+                      alt=""
+                      loading="lazy"
+                      className="absolute inset-0 block size-full object-cover"
+                    />
+                  )}
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute inset-x-2 bottom-2 flex h-[26px] items-center justify-center gap-1 rounded-full",
+                      SPOT_TONE[spot.id],
+                    )}
+                  >
+                    <GenreIcon genre="キッチンカー" size={16} />
+                    <span className="text-[15px] leading-none font-black">
+                      {spot.id}
+                    </span>
+                  </span>
                 </span>
-                <span className="text-[19px] leading-tight font-black break-words">
-                  {entry?.menu ?? "出店なし"}
+                <span className="flex min-w-0 flex-1 flex-col justify-center gap-[3px] py-3.5 pr-1 pl-4">
+                  <span className="text-xs text-sub">
+                    スポット{spot.id}・{spot.name}
+                  </span>
+                  <span className="text-xl leading-[1.3] font-black break-words">
+                    {entry?.menu ?? "出店なし"}
+                  </span>
+                  {/* 出店なしの日も同じ行数にして、曜日を変えてもカードの大きさが変わらないようにする */}
+                  <span
+                    className={cn(
+                      "text-[13px] leading-normal font-bold",
+                      !entry && "text-sub",
+                    )}
+                  >
+                    {entry?.carName ?? "この日はお休みです"}
+                  </span>
                 </span>
-                {/* 出店なしの日も同じ行数・同じ幅にして、曜日を変えてもカードの大きさが変わらないようにする */}
                 <span
+                  aria-hidden="true"
                   className={cn(
-                    "text-[13px] leading-normal font-bold",
-                    !entry && "text-sub",
+                    "mr-3.5 flex size-8 flex-none items-center justify-center self-center rounded-full bg-paper",
+                    !entry && "invisible",
                   )}
                 >
-                  {entry?.carName ?? "この日はお休みです"}
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M5 2.5l4.5 4.5L5 11.5" />
+                  </svg>
                 </span>
-              </span>
-              <span
-                aria-hidden={!entry}
-                className={cn(
-                  "flex-none text-xs font-bold text-sub",
-                  !entry && "invisible",
-                )}
-              >
-                くわしく
-              </span>
-            </button>
+              </button>
+            </div>
           );
         })}
 
@@ -160,7 +213,7 @@ function KitchenCarWeek({ week }: KitchenCarWeekProps) {
           <h2 className="m-0 text-base font-black">
             {isNextWeek ? "来週の予定" : "今週の予定"}
           </h2>
-          <table className="w-full border-separate border-spacing-0 overflow-hidden rounded-2xl border-2 border-ink bg-white text-sm leading-[1.45]">
+          <table className="w-full border-separate border-spacing-0 overflow-hidden rounded-[20px] border border-line bg-white text-sm leading-[1.45]">
             <caption className="sr-only">曜日ごとのスポットA・Bの出店</caption>
             <tbody>
               {week.days.map((d, i) => (
@@ -171,8 +224,8 @@ function KitchenCarWeek({ week }: KitchenCarWeekProps) {
                   <th
                     scope="row"
                     className={cn(
-                      "w-14 py-2.5 pl-3.5 text-center align-middle text-lg font-black",
-                      i > 0 && "border-t-2 border-ink",
+                      "w-8 py-2.5 pl-3.5 text-center align-middle text-lg font-black",
+                      i > 0 && "border-t border-line",
                     )}
                   >
                     {d.weekday}
@@ -180,7 +233,7 @@ function KitchenCarWeek({ week }: KitchenCarWeekProps) {
                   <td
                     className={cn(
                       "py-2.5 pr-3.5 pl-3",
-                      i > 0 && "border-t-2 border-ink",
+                      i > 0 && "border-t border-line",
                     )}
                   >
                     {KITCHEN_CAR_SPOT_IDS.map((id) => (
@@ -194,8 +247,8 @@ function KitchenCarWeek({ week }: KitchenCarWeekProps) {
               ))}
             </tbody>
           </table>
-          <p className="m-0 text-xs leading-relaxed font-bold text-sub">
-            値段と営業時間は「くわしく」で見られます。出店は変わることがあります。
+          <p className="m-0 text-xs leading-relaxed text-sub">
+            値段と営業時間は、カードを押すと見られます。出店は変わることがあります。
           </p>
         </section>
       </main>

@@ -21,6 +21,11 @@
   --color-cheek: #ff9db0;
   --color-spot-a: #3fae74;
   --color-spot-b: #f0708a;
+  /* キッチンカーA・Bの札の色と、選んでいる曜日の行の色 */
+  --color-spot-a-bg: #bde9ce;
+  --color-spot-b-bg: #ffc9d2;
+  --color-highlight: #ffebdd;
+  --color-today: #9a3412;
   --color-pin: #d43a1e;
   --color-error: #b3261e;
   --color-error-bg: #fdecea;
@@ -29,7 +34,6 @@
   --color-yellow: #ffe4d6;
   --color-sand: #edede8;
   --color-sand-line: #e4e4de;
-  --color-highlight: #ffe4d6;
   --shadow-pop-sm: var(--shadow-button);
   --shadow-pop: var(--shadow-card);
   --shadow-pop-lg: var(--shadow-card);

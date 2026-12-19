@@ -34,21 +34,21 @@ export function KitchenCarSheet({
             <span
               aria-hidden="true"
               className={cn(
-                "flex size-10 flex-none items-center justify-center rounded-xl border-2 border-ink text-xl font-black",
+                "flex size-10 flex-none items-center justify-center rounded-xl border border-line text-xl font-black",
                 SPOT_TONE[selected.spot.id],
               )}
             >
               {selected.spot.id}
             </span>
-            <SheetDescription className="m-0 min-w-0 flex-1 text-[13px] leading-normal font-bold text-sub">
+            <SheetDescription className="m-0 min-w-0 flex-1 text-[13px] leading-normal text-sub">
               スポット{selected.spot.id}・{selected.spot.name}・
               {formatDayName(selected.day, selected.isNextWeek)}
             </SheetDescription>
-            <SheetClose className="min-h-11 min-w-16 flex-none rounded-full border-2 border-ink bg-white px-3 text-[13px] font-bold text-ink">
+            <SheetClose className="min-h-11 min-w-16 flex-none rounded-full border border-line bg-white px-3 text-[13px] font-bold text-ink">
               閉じる
             </SheetClose>
           </div>
-          <SheetTitle className="m-0 text-2xl leading-tight font-black break-words">
+          <SheetTitle className="m-0 text-2xl leading-[1.3] font-black break-words">
             {selected.entry.menu}
           </SheetTitle>
           <p className="m-0 text-sm leading-normal font-bold">
@@ -66,7 +66,7 @@ export function KitchenCarSheet({
           <Link
             href={`/map?spot=${selected.spot.id}`}
             onClick={onClose}
-            className="flex min-h-12 items-center justify-center rounded-full bg-ink text-sm font-bold text-paper no-underline"
+            className="flex min-h-12 items-center justify-center rounded-full bg-ink text-sm font-bold text-white no-underline"
           >
             場所をマップで見る
           </Link>
